@@ -110,8 +110,11 @@
         padding: 0 24px;
       }
 
-      /* Top Bar — strict 3-zone single row */
+      /* Top Bar — strict 3-zone single row, pinned on scroll */
       .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
         border-bottom: 1px solid var(--border);
         background: var(--surface);
       }
@@ -120,8 +123,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 32px;
-        min-height: 64px;
+        gap: 24px;
+        min-height: 56px;
       }
 
       .brand {
@@ -140,7 +143,7 @@
       .nav {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 20px;
         overflow-x: auto;
       }
 
@@ -185,8 +188,12 @@
       }
 
       /* Hero */
+      #top {
+        scroll-margin-top: 72px;
+      }
+
       .hero {
-        padding: 56px 0 40px;
+        padding: 36px 0 24px;
       }
 
       .hero-grid {
@@ -253,8 +260,9 @@
 
       /* Sections */
       section {
-        padding: 36px 0;
+        padding: 28px 0;
         border-top: 1px solid var(--border);
+        scroll-margin-top: 68px;
       }
 
       .section-head {
@@ -262,8 +270,15 @@
         flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px 24px;
-        margin-bottom: 20px;
+        gap: 10px 20px;
+        margin-bottom: 16px;
+      }
+
+      .heading-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
       }
 
       h2 {
@@ -345,17 +360,16 @@
 
       .edition-desc {
         margin: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
         font-size: 0.875rem;
         color: var(--text-muted);
-        flex-grow: 1;
       }
 
       .download-list {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
       }
 
       .dl-btn {
@@ -633,6 +647,7 @@
           <a href="#requirements">Requirements</a>
           <a href="#versions">Beta &amp; Older</a>
           <a href="#support">Open Source</a>
+          <a href="#support">Cost</a>
           <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">GitHub</a>
         </nav>
         <a class="btn-primary" href="#downloads">Get AMP</a>
@@ -672,13 +687,10 @@
 
       <section id="downloads" aria-labelledby="downloads-heading">
         <div class="section-head">
-          <div>
+          <div class="heading-inline">
             <h2 id="downloads-heading">Download Latest Release</h2>
-            <p class="section-sub">
-              Choose the edition that matches your workstation. All three apps share the same station folder and can run side-by-side on the same machine.
-            </p>
+            <span class="meta-line" id="latest-release-meta">— Checking GitHub Releases...</span>
           </div>
-          <div class="meta-line" id="latest-release-meta">Checking GitHub Releases...</div>
         </div>
 
         <div id="latest-downloads-container">
@@ -726,7 +738,7 @@
               <li>Works fully offline or synchronized across studio PCs via Google Drive, Dropbox, OneDrive, or LAN shares.</li>
             </ul>
             <p class="req-note">
-              See the <a href="https://github.com/JON99999/AMP#readme" rel="noopener noreferrer">User Guide in README</a> for full setup and macOS <code>.noindex</code> tips.
+              See the <a href="https://github.com/JON99999/AMP#first-time-configuration--folder-setup" rel="noopener noreferrer">User Guide setup section</a> for folder configuration, installation, and macOS <code>.noindex</code> tips.
             </p>
           </div>
         </div>
@@ -811,7 +823,7 @@
       <div class="container footer-inner">
         <span>AMP — Announcement Media Player · Free &amp; Open Source (GPLv3)</span>
         <div class="footer-links">
-          <a href="https://github.com/JON99999/AMP#readme" rel="noopener noreferrer">User Guide</a>
+          <a href="https://github.com/JON99999/AMP#installation--authorization" rel="noopener noreferrer">User Guide</a>
           <a href="https://github.com/JON99999/AMP/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
           <a href="https://github.com/JON99999/AMP/releases" rel="noopener noreferrer">All Releases</a>
           <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">Source Code</a>
@@ -977,10 +989,6 @@
             header.appendChild(titleWrap);
             card.appendChild(header);
 
-            if (!compact) {
-              card.appendChild(createEl("p", { class: "edition-desc" }, ed.description));
-            }
-
             const list = createEl("div", { class: "download-list" });
             const items = findEditionAssets(release, ed.key);
             let foundAny = false;
@@ -1012,6 +1020,11 @@
             }
 
             card.appendChild(list);
+
+            if (!compact) {
+              card.appendChild(createEl("p", { class: "edition-desc" }, ed.description));
+            }
+
             grid.appendChild(card);
           }
 
@@ -1027,7 +1040,7 @@
           const select = document.getElementById("older-version-select");
 
           heroVersion.textContent = "Latest on GitHub";
-          latestMeta.textContent = message;
+          latestMeta.textContent = `— ${message}`;
 
           latestContainer.innerHTML = "";
           const box = createEl("div", { class: "status-box" });
@@ -1094,6 +1107,7 @@
               const dateStr = formatDate(latestStable.published_at);
               heroVersion.textContent = latestStable.tag_name;
               latestMeta.innerHTML = "";
+              latestMeta.appendChild(document.createTextNode("— "));
               const metaSpan = createEl("span", { class: "mono" }, latestStable.tag_name);
               latestMeta.appendChild(metaSpan);
               if (dateStr) {
