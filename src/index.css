@@ -1,0 +1,2029 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, [data-theme="dark-test"], [data-theme="dark-test"] *));
+
+:root, [data-theme="light"] {
+  /* Centralized base border settings */
+  --grid-border-base: #000000;
+  --grid-border-active-opacity: 16%;   /* slate-300 equivalent */
+  --grid-border-inactive-opacity: 9%;   /* slightly lighter */
+
+  /* Base highlight colors */
+  --grid-border-onetime-color: #a855f7;  /* purple */
+  --grid-border-hourly-color: #3b82f6;   /* blue */
+  --grid-border-advanced-color: #f97316; /* orange */
+
+  /* Computations for standard borders */
+  --card-border-active: color-mix(in srgb, var(--grid-border-base) var(--grid-border-active-opacity), transparent);
+  --card-border-inactive: color-mix(in srgb, var(--grid-border-base) var(--grid-border-inactive-opacity), transparent);
+
+  /* Highlight borders mixed with default black shading */
+  --card-border-onetime: color-mix(in srgb, var(--grid-border-onetime-color) 40%, var(--grid-border-base) 15%);
+  --card-border-hourly: color-mix(in srgb, var(--grid-border-hourly-color) 40%, var(--grid-border-base) 15%);
+  --card-border-advanced: color-mix(in srgb, var(--grid-border-advanced-color) 40%, var(--grid-border-base) 15%);
+
+  /* Font / Text Colors (Single set of variables for uniformity) */
+  --fg-primary: #0f172a;      /* slate-900 */
+  --fg-secondary: #475569;    /* slate-600 */
+  --fg-muted: #64748b;        /* slate-500 */
+  --fg-dim: #94a3b8;          /* slate-400 */
+  --fg-inverse: #ffffff;      /* white */
+
+  /* Background Colors */
+  --bg-app: #f1f5f9;          /* slate-100 */
+  --bg-surface: #ffffff;      /* white */
+  --bg-surface-elevated: #f8fafc; /* slate-50 */
+  --bg-input: #ffffff;
+  --bg-header: #0f172a;       /* slate-900 */
+  --bg-hover: #e2e8f0;        /* slate-200 */
+
+  /* Border Colors */
+  --border-main: #cbd5e1;     /* slate-300 */
+  --border-subtle: #e2e8f0;   /* slate-200 */
+  --border-strong: #94a3b8;   /* slate-400 */
+
+  /* Show Shade Colors */
+  --show-shade-odd-bg: #FFE385;
+  --show-shade-odd-border: #D1B443;
+  --show-shade-even-bg: #FFF6BC;
+  --show-shade-even-border: #EADA76;
+
+  /* Waveform Theme Variables */
+  --waveform-unplayed: #cbd5e1;
+  --waveform-played: #9333ea;
+  --waveform-played-subdued: #059669;
+  --waveform-bg: #f8fafc;
+
+  /* Calendar Past Theme Variables */
+  --bg-calendar-past: #f1f5f9;
+  --bg-calendar-past-cell: #f8fafc;
+  --bg-calendar-past-header: #e2e8f0;
+  --fg-calendar-past: #94a3b8;
+  --border-calendar-past: #e2e8f0;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"], .dark {
+  /* Font / Text Colors */
+  --fg-primary: #f8fafc;      /* slate-50 */
+  --fg-secondary: #cbd5e1;    /* slate-300 */
+  --fg-muted: #94a3b8;        /* slate-400 */
+  --fg-dim: #64748b;          /* slate-500 */
+  --fg-inverse: #0f172a;      /* slate-900 */
+
+  /* Background Colors */
+  --bg-app: #020617;          /* slate-950 deep canvas background */
+  --bg-surface: #0f172a;      /* slate-900 card surface */
+  --bg-surface-elevated: #1e293b; /* slate-800 elevated modals/popups */
+  --bg-input: #0f172a;
+  --bg-header: #020617;       /* slate-950 */
+  --bg-hover: #1e293b;        /* slate-800 */
+
+  /* Border Colors */
+  --border-main: #334155;     /* slate-700 crisp card borders */
+  --border-subtle: #1e293b;   /* slate-800 subtle dividers */
+  --border-strong: #475569;   /* slate-600 prominent borders */
+
+  /* Show Shade Colors */
+  --show-shade-odd-bg: #383a56;
+  --show-shade-odd-border: #685315;
+  --show-shade-even-bg: #222325;
+  --show-shade-even-border: #524011;
+  --show-shade-none-bg: #1e293b;
+  --show-shade-none-border: #475569;
+
+  /* Waveform Theme Variables */
+  --waveform-unplayed: #475569;
+  --waveform-played: #c084fc;
+  --waveform-played-subdued: #34d399;
+  --waveform-bg: #0f172a;
+
+  /* Calendar Past Theme Variables */
+  --bg-calendar-past: #090d16;
+  --bg-calendar-past-cell: #0b0f19;
+  --bg-calendar-past-header: #131b2e;
+  --fg-calendar-past: #64748b;
+  --border-calendar-past: #1e293b;
+
+  color-scheme: dark;
+}
+
+/*
+ * DEVELOPMENT METHOD ARTIFACT (ROADMAP #30):
+ * Preserved for multi-theme testing and future user-customizable theme overrides.
+ * See architectural guidance in `src/lib/theme.ts` for activation and token-merge scaffolding.
+ */
+[data-theme="dark-test"] {
+  /* Font / Text Colors */
+  --fg-primary: #f8fafc;      /* slate-50 */
+  --fg-secondary: #cbd5e1;    /* slate-300 */
+  --fg-muted: #94a3b8;        /* slate-400 */
+  --fg-dim: #64748b;          /* slate-500 */
+  --fg-inverse: #0f172a;      /* slate-900 */
+
+  /* Background Colors */
+  --bg-app: #020617;          /* slate-950 deep canvas background */
+  --bg-surface: #0f172a;      /* slate-900 card surface */
+  --bg-surface-elevated: #1e293b; /* slate-800 elevated modals/popups */
+  --bg-input: #0f172a;
+  --bg-header: #020617;       /* slate-950 */
+  --bg-hover: #1e293b;        /* slate-800 */
+
+  /* Border Colors */
+  --border-main: #334155;     /* slate-700 crisp card borders */
+  --border-subtle: #1e293b;   /* slate-800 subtle dividers */
+  --border-strong: #475569;   /* slate-600 prominent borders */
+
+  /* Show Shade Colors - Colorhunt guide inspired standard dark mode scheme (#2f3032 / #383a56 with #b0a565 / #ede68a) */
+  --show-shade-odd-bg: #2C2C2B;
+  --show-shade-odd-border: #404033;
+  --show-shade-even-bg: #373B12;
+  --show-shade-even-border: #52581B;
+  --show-shade-none-bg: #1e293b;
+  --show-shade-none-border: #475569;
+
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Unified intermediate shade tokens mapped to standard palette values */
+  --color-slate-105: #f1f5f9;
+  --color-slate-150: #e2e8f0;
+  --color-slate-155: #e2e8f0;
+  --color-slate-205: #f1f5f9;
+  --color-slate-250: #cbd5e1;
+  --color-slate-350: #94a3b8;
+  --color-slate-355: #94a3b8;
+  --color-slate-440: #94a3b8;
+  --color-slate-450: #64748b;
+  --color-slate-455: #64748b;
+  --color-slate-550: #475569;
+  --color-slate-650: #334155;
+  --color-slate-755: #1e293b;
+  --color-slate-850: #0f172a;
+  --color-slate-905: #020617;
+
+  --color-amber-250: #fde68a;
+  --color-blue-150: #dbeafe;
+  --color-blue-350: #93c5fd;
+  --color-emerald-250: #a7f3d0;
+  --color-emerald-350: #6ee7b7;
+  --color-orange-250: #fed7aa;
+  --color-purple-250: #e9d5ff;
+  --color-red-250: #fecaca;
+  --color-red-650: #dc2626;
+  --color-rose-350: #fda4af;
+
+  /* Custom theme font color utilities */
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-inverse: var(--fg-inverse);
+
+  /* Custom theme background utilities */
+  --color-bg-app: var(--bg-app);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-elevated: var(--bg-surface-elevated);
+  --color-bg-input: var(--bg-input);
+  --color-bg-header: var(--bg-header);
+  --color-bg-hover: var(--bg-hover);
+
+  /* Custom theme border utilities */
+  --color-border-main: var(--border-main);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* Custom borders standardized under a single theme namespace */
+  --color-grid-active: var(--card-border-active);
+  --color-grid-inactive: var(--card-border-inactive);
+  --color-grid-onetime: var(--card-border-onetime);
+  --color-grid-hourly: var(--card-border-hourly);
+  --color-grid-advanced: var(--card-border-advanced);
+
+  /* Calendar past indicators */
+  --color-calendar-past: var(--bg-calendar-past);
+  --color-calendar-past-cell: var(--bg-calendar-past-cell);
+  --color-calendar-past-header: var(--bg-calendar-past-header);
+  --color-calendar-past-fg: var(--fg-calendar-past);
+  --color-calendar-past-border: var(--border-calendar-past);
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    background-color: var(--bg-app);
+    color: var(--fg-primary);
+  }
+  input, button, select, textarea {
+    font-family: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-from-top {
+  from { transform: translateY(-0.5rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top 0.3s ease-out;
+}
+
+/* Collapse MP3 attachment card action button labels and backup pill progressively BEFORE primary filename truncates:
+ * Most-collapsed right-hand controls width = ~320px (with 4-icon backup pill); filename floor = 270px (50px below 320px).
+ * Stage 1 (<= 880px): Hide "Backup: " prefix
+ * Stage 2 (<= 800px): Hide backup filename (leaves 4 icons: speaker, play, folder, trash)
+ * Stage 3 (<= 720px): Hide action button text labels & shrink Delete/Inactivate to 26px icon width
+ * Stage 4 (<= 590px): Allow primary filename to truncate below 270px after all right-side controls are fully collapsed
+ */
+.mp3-end-action-btn {
+  width: 86px;
+}
+
+.media-row-filename {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+@container (max-width: 880px) {
+  .backup-pill-prefix {
+    display: none !important;
+  }
+}
+
+@container (max-width: 820px) {
+  .backup-pill-filename {
+    display: none !important;
+  }
+  .mp3-btn-text {
+    display: none !important;
+  }
+  .mp3-end-action-btn {
+    width: auto !important;
+    min-width: 26px !important;
+  }
+}
+
+@container (max-width: 860px) {
+  .gate-hdr-btn-text {
+    display: none !important;
+  }
+}
+
+@container (max-width: 640px) {
+  .picker-date-century {
+    display: none !important;
+  }
+}
+
+/* Synchronized 2-row stacking for Announcement and Gate #x Start/End sections:
+ * Both share the parent left-column @container width. When the width between the left
+ * "ANNOUNCEMENT" / "Gate #x" edge and the right Gate #x action buttons edge
+ * cannot fit Start and End side-by-side (<= 730px), both stack onto 2 rows simultaneously.
+ */
+.ann-gate-dates-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@container (max-width: 730px) {
+  .ann-gate-dates-group {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.25rem !important;
+  }
+}
+
+/* Progressive text collapse for "No file selected (Required)" row:
+ * Full (> 420px):      "No file selected (Required)" | "Choose"
+ * Stage 1 (<= 420px):  "No file (Required)"          | "Choose"
+ * Stage 2 (<= 300px):  "Required"                    | "Choose"
+ * Stage 3 (<= 220px):  "Required"                    | (folder icon)
+ */
+@container (max-width: 420px) {
+  .req-row-text-selected {
+    display: none !important;
+  }
+}
+
+@container (max-width: 300px) {
+  .req-row-text-nofile {
+    display: none !important;
+  }
+}
+
+@container (max-width: 220px) {
+  .req-row-btn-existing {
+    display: none !important;
+  }
+}
+
+/* Progressive text collapse for "Add another file to the rotation." row:
+ * Full (> 420px):      "Add another file to the rotation." | "Choose"
+ * Stage 1 (<= 420px):  "Add file to the rotation."         | "Choose"
+ * Stage 2 (<= 300px):  "Add file"                          | "Choose"
+ * Stage 3 (<= 220px):  "Add file"                          | (folder icon)
+ */
+@container (max-width: 420px) {
+  .add-rot-text-s1 {
+    display: none !important;
+  }
+}
+
+@container (max-width: 300px) {
+  .add-rot-text-s2 {
+    display: none !important;
+  }
+}
+
+@container (max-width: 220px) {
+  .add-rot-btn-existing {
+    display: none !important;
+  }
+}
+
+@media (max-width: 300px) {
+  .live-refresh-container {
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 2px !important;
+  }
+}
+@media (max-width: 290px) {
+  .hide-log-name {
+    display: none !important;
+  }
+}
+@media (max-width: 250px) {
+  .hide-calendar-name {
+    display: none !important;
+  }
+}
+@media (max-width: 310px) {
+  .hide-player-name {
+    display: none !important;
+  }
+}
+
+/* 1. First, remove "Folders" text and leave the folder icon */
+@media (max-width: 580px) {
+  .hide-folders-text {
+    display: none !important;
+  }
+}
+
+/* Tiered mode text hiding sequence: non-selected mode labels hide first; selected mode label hides last */
+@media (max-width: 500px) {
+  .hide-mode-text-tier-1 {
+    display: none !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .hide-mode-text-tier-2 {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hide-mode-text-tier-3 {
+    display: none !important;
+  }
+}
+
+@media (max-width: 320px) {
+  .hide-mode-text-tier-4 {
+    display: none !important;
+  }
+}
+
+/* Collapse horizontal mode controls into vertical icon stack selector */
+@media (max-width: 310px) {
+  .mode-horizontal-group {
+    display: none !important;
+  }
+  .mode-vertical-group {
+    display: flex !important;
+  }
+  .mode-vertical-group:not(:hover):not(.is-expanded) .mode-vertical-text {
+    display: none !important;
+  }
+  .mode-vertical-group:hover .mode-vertical-text,
+  .mode-vertical-group.is-expanded .mode-vertical-text {
+    display: inline !important;
+  }
+  .mode-vertical-spacer {
+    width: 31px;
+  }
+}
+
+@media (min-width: 311px) {
+  .mode-vertical-group {
+    display: none !important;
+  }
+}
+
+/* 7. Finally, remove the entire Demo object as a last resort */
+@media (max-width: 260px) {
+  .hide-demo-label {
+    display: none !important;
+  }
+}
+
+/* Ensure number input spinners (up/down icons) are always visible and not overlapping labels */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: inner-spin-button !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+input[type="number"] {
+  -moz-appearance: number-input !important;
+}
+
+/* Make calendar popup icon black in date inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+/* === DEBUG ANIMATION SWITCH START === */
+/* Granular performance-overrides based on active selected optimizations */
+
+/* 1. CSS animations (pulse, spin, keyframes) */
+.disable-animations.opt-css-animations *,
+.disable-animations.opt-css-animations *::before,
+.disable-animations.opt-css-animations *::after {
+  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* 2. CSS transitions */
+.disable-animations.opt-hover-transitions *,
+.disable-animations.opt-hover-transitions *::before,
+.disable-animations.opt-hover-transitions *::after {
+  transition: none !important;
+  transition-property: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+.disable-animations.opt-hover-transitions *:hover,
+.disable-animations.opt-hover-transitions *::before:hover,
+.disable-animations.opt-hover-transitions *::after:hover {
+  transition: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* 3. Hover Layout Transforms (scale, translate) */
+.disable-animations.opt-hover-transforms *:hover {
+  transform: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+}
+
+/* 4. Hover shadows and visual filters */
+.disable-animations.opt-hover-shadows-filters *:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* 5. Backdrop blurs (glassmorphism filter paint triggers) */
+.disable-animations.opt-backdrop-blurs .backdrop-blur,
+.disable-animations.opt-backdrop-blurs .backdrop-blur-xs,
+.disable-animations.opt-backdrop-blurs .backdrop-blur-sm,
+.disable-animations.opt-backdrop-blurs .backdrop-blur-md,
+.disable-animations.opt-backdrop-blurs .backdrop-blur-lg {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Option A: Pointer Events Neutralization */
+/* Stops mousemove hit-testing traversal on large layout containers/margins when enabled. */
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper,
+.disable-animations.opt-pointer-events-neutralization .static-layout-container,
+.disable-animations.opt-pointer-events-neutralization .empty-margin {
+  pointer-events: none !important;
+}
+/* Re-enable pointer events for interactive sub-elements or direct controllers inside them */
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper button,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper input,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper select,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper a,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper [role="button"],
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .interactive-item,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .interactive-item *:not(.pointer-events-none),
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .mode-vertical-group,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .mode-vertical-group *:not(.pointer-events-none),
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .card,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .overflow-y-auto,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .overflow-x-auto,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .overflow-auto,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .overflow-scroll,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper .custom-scrollbar,
+.disable-animations.opt-pointer-events-neutralization.layout-wrapper [class*="overflow-"] {
+  pointer-events: auto !important;
+}
+
+/* Option B: GPU Compositing Layering */
+/* Forces separate GPU backing/compositor layers for elements to isolate rendering and prevent CPU repaint cycles. */
+.disable-animations.opt-gpu-compositing-layering button,
+.disable-animations.opt-gpu-compositing-layering select,
+.disable-animations.opt-gpu-compositing-layering input,
+.disable-animations.opt-gpu-compositing-layering .card,
+.disable-animations.opt-gpu-compositing-layering .interactive-item,
+.disable-animations.opt-gpu-compositing-layering .gpu-accelerated {
+  will-change: transform, opacity !important;
+  transform: translateZ(0) !important;
+}
+/* === DEBUG ANIMATION SWITCH END === */
+
+/* Custom scrollbar utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px; /* slightly wider so it's easier to grab and see */
+  height: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9; /* solid slate-100 track for better contrast */
+  border-left: 1px solid #e2e8f0; /* slate-200 separation border */
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #94a3b8; /* higher contrast slate-400 thumb instead of slate-300 */
+  border-radius: 5px;
+  border: 2px solid #f1f5f9; /* gap matching the track color */
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b; /* even darker slate-500 on hover for better accessibility */
+}
+.custom-scrollbar {
+  scrollbar-width: auto; /* standard width for high visibility */
+  scrollbar-color: #94a3b8 #f1f5f9; /* higher contrast for Firefox */
+}
+
+/* === AUTOMATIC DARK MODE UI CONVERSION RULES === */
+/* Driven by single variable set & Folders popup dark model */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) body {
+  background-color: var(--bg-app);
+  color: var(--fg-primary);
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/80,
+  .bg-white\/70,
+  .bg-\[\#F8FAFC\]
+) {
+  background-color: var(--bg-surface) !important;
+  color: var(--fg-primary);
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-white\/20 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-slate-50,
+  .bg-slate-50\/60,
+  .bg-slate-50\/70,
+  .bg-slate-50\/80,
+  .bg-slate-50\/90,
+  .bg-slate-100\/50,
+  .bg-slate-100\/55,
+  .bg-slate-100\/70,
+  .bg-slate-100\/80,
+  .bg-slate-100\/90,
+  .bg-slate-105
+) {
+  background-color: var(--bg-surface-elevated) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-slate-100,
+  .bg-slate-100\/60,
+  .bg-slate-50\/10,
+  .bg-slate-50\/30,
+  .bg-slate-50\/40,
+  .bg-slate-105\/70,
+  .bg-slate-150,
+  .bg-slate-150\/40,
+  .bg-slate-150\/70,
+  .bg-slate-155
+) {
+  background-color: var(--bg-app) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-slate-200,
+  .bg-slate-200\/40,
+  .bg-slate-200\/50,
+  .bg-slate-200\/60,
+  .bg-slate-200\/70,
+  .bg-slate-200\/80,
+  .bg-slate-250,
+  .bg-slate-300,
+  .bg-slate-300\/60,
+  .bg-slate-300\/80,
+  .bg-slate-355
+) {
+  background-color: var(--bg-hover) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-slate-50:hover,
+  .hover\:bg-slate-50\/10:hover,
+  .hover\:bg-slate-100:hover,
+  .hover\:bg-slate-100\/50:hover,
+  .hover\:bg-slate-100\/70:hover,
+  .hover\:bg-slate-100\/80:hover,
+  .hover\:bg-white:hover,
+  .hover\:bg-white\/70:hover
+) {
+  background-color: var(--bg-hover) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-slate-200:hover,
+  .hover\:bg-slate-200\/60:hover,
+  .hover\:bg-slate-200\/70:hover,
+  .hover\:bg-slate-200\/80:hover,
+  .hover\:bg-slate-300:hover,
+  .hover\:bg-slate-300\/60:hover,
+  .hover\:bg-slate-300\/70:hover,
+  .hover\:bg-slate-300\/80:hover,
+  .hover\:bg-slate-450:hover
+) {
+  background-color: #334155 !important;
+}
+
+/* Neutral Slate Text in Dark Mode (Note: .text-slate-950 is intentionally preserved for high-contrast dark text on bright amber-500/emerald-500 buttons) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-slate-905,
+  .text-slate-900,
+  .text-slate-850,
+  .text-slate-800
+) {
+  color: var(--fg-primary) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-slate-755,
+  .text-slate-700,
+  .text-slate-650,
+  .text-slate-600
+) {
+  color: var(--fg-secondary) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-slate-550,
+  .text-slate-500,
+  .text-slate-455,
+  .text-slate-450,
+  .text-slate-440,
+  .text-slate-400,
+  .text-slate-350
+) {
+  color: var(--fg-muted) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:text-slate-600:hover,
+  .hover\:text-slate-700:hover,
+  .hover\:text-slate-800:hover,
+  .hover\:text-slate-900:hover
+) {
+  color: var(--fg-primary) !important;
+}
+
+/* Neutral Slate Borders & Dividers in Dark Mode */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-slate-100,
+  .border-slate-150,
+  .border-slate-155,
+  .border-slate-200,
+  .border-slate-200\/50,
+  .border-slate-200\/60,
+  .border-slate-200\/70,
+  .border-slate-200\/80,
+  .border-slate-205,
+  .border-slate-250,
+  .border-slate-300,
+  .border-slate-300\/40,
+  .border-slate-300\/70,
+  .border-slate-300\/80,
+  .border-slate-350,
+  .border-slate-355,
+  .divide-slate-150 > *,
+  .divide-slate-200 > *,
+  .divide-slate-350 > *
+) {
+  border-color: var(--border-main) !important;
+}
+
+/* === SEMANTIC ACCENT SURFACES, BORDERS, TEXT & HOVERS IN DARK MODE === */
+
+/* 1. Blue & Indigo Accent Surfaces */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-blue-50,
+  .bg-blue-50\/30,
+  .bg-blue-50\/40,
+  .bg-blue-50\/50,
+  .bg-blue-50\/60,
+  .bg-blue-50\/70,
+  .bg-blue-50\/80,
+  .bg-blue-50\/90,
+  .bg-indigo-50
+) {
+  background-color: rgba(30, 58, 138, 0.28) !important;
+  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-blue-100,
+  .bg-blue-100\/30,
+  .bg-blue-100\/50,
+  .bg-blue-100\/80,
+  .bg-blue-100\/90,
+  .bg-blue-200,
+  .bg-blue-200\/80,
+  .bg-blue-200\/85,
+  .bg-indigo-100
+) {
+  background-color: rgba(30, 58, 138, 0.42) !important;
+  border-color: #1e40af !important;
+  color: #bfdbfe !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-blue-100,
+  .border-blue-100\/50,
+  .border-blue-150,
+  .border-blue-200,
+  .border-blue-200\/60,
+  .border-blue-200\/70,
+  .border-blue-200\/80,
+  .border-blue-300,
+  .border-blue-350
+) {
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-blue-50:hover,
+  .hover\:bg-blue-50\/40:hover,
+  .hover\:bg-blue-50\/70:hover,
+  .hover\:bg-blue-100:hover,
+  .hover\:bg-blue-100\/30:hover,
+  .hover\:bg-blue-100\/50:hover,
+  .hover\:bg-blue-200:hover,
+  .hover\:bg-blue-200\/70:hover,
+  .hover\:bg-indigo-50:hover,
+  .hover\:bg-indigo-100:hover
+) {
+  background-color: rgba(37, 99, 235, 0.28) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-blue-950,
+  .text-blue-900,
+  .text-blue-800,
+  .text-indigo-800,
+  .hover\:text-blue-800:hover,
+  .hover\:text-blue-700:hover,
+  .hover\:text-blue-600:hover
+) {
+  color: #93c5fd !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-blue-700,
+  .text-blue-700\/80,
+  .text-blue-600,
+  .text-indigo-700,
+  .text-indigo-600
+) {
+  color: #60a5fa !important;
+}
+
+/* 2. Amber & Orange Accent Surfaces */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-amber-50,
+  .bg-amber-50\/15,
+  .bg-amber-50\/20,
+  .bg-amber-50\/25,
+  .bg-amber-50\/30,
+  .bg-amber-50\/40,
+  .bg-amber-50\/50,
+  .bg-amber-50\/70,
+  .bg-amber-50\/80,
+  .bg-amber-50\/90,
+  .bg-amber-50\/95
+) {
+  background-color: rgba(180, 83, 9, 0.28) !important;
+  color: #fde047 !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-amber-100,
+  .bg-amber-100\/70,
+  .bg-amber-100\/80,
+  .bg-amber-100\/90,
+  .bg-amber-200,
+  .bg-amber-200\/80,
+  .bg-amber-200\/90
+) {
+  background-color: rgba(146, 64, 14, 0.48) !important;
+  border-color: #d97706 !important;
+  color: #fef08a !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-orange-50,
+  .bg-orange-50\/40,
+  .bg-orange-100
+) {
+  background-color: rgba(154, 52, 18, 0.28) !important;
+  color: #fed7aa !important;
+  border-color: rgba(234, 88, 12, 0.4) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-amber-200,
+  .border-amber-200\/80,
+  .border-amber-200\/90,
+  .border-amber-250,
+  .border-amber-300,
+  .border-orange-200,
+  .border-orange-250,
+  .border-orange-300
+) {
+  border-color: rgba(217, 119, 6, 0.5) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-amber-50\/70:hover,
+  .hover\:bg-amber-50\/80:hover,
+  .hover\:bg-amber-100:hover,
+  .hover\:bg-amber-100\/60:hover,
+  .hover\:bg-amber-100\/70:hover,
+  .hover\:bg-amber-200:hover,
+  .hover\:bg-orange-100:hover
+) {
+  background-color: rgba(217, 119, 6, 0.32) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-amber-950,
+  .text-amber-900,
+  .hover\:text-amber-950:hover
+) {
+  color: #fef08a !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-amber-800,
+  .text-amber-800\/80,
+  .text-amber-700,
+  .text-amber-600
+) {
+  color: #fde047 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-orange-900,
+  .text-orange-800,
+  .text-orange-700,
+  .text-orange-600
+) {
+  color: #fdba74 !important;
+}
+
+/* 3. Emerald & Green Accent Surfaces */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-emerald-50,
+  .bg-emerald-50\/30,
+  .bg-emerald-50\/40,
+  .bg-emerald-50\/50,
+  .bg-emerald-50\/70,
+  .bg-green-50
+) {
+  background-color: rgba(6, 78, 59, 0.32) !important;
+  color: #34d399 !important;
+  border-color: rgba(5, 150, 105, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-emerald-100,
+  .bg-emerald-100\/90
+) {
+  background-color: rgba(6, 78, 59, 0.45) !important;
+  color: #6ee7b7 !important;
+  border-color: #059669 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-emerald-200,
+  .border-emerald-200\/60,
+  .border-emerald-250,
+  .border-emerald-300,
+  .border-emerald-350
+) {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-emerald-50\/70:hover,
+  .hover\:bg-emerald-50\/80:hover,
+  .hover\:bg-emerald-100:hover,
+  .hover\:bg-emerald-100\/60:hover,
+  .hover\:bg-emerald-100\/70:hover
+) {
+  background-color: rgba(5, 150, 105, 0.32) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-emerald-950,
+  .text-emerald-900,
+  .text-emerald-800,
+  .text-emerald-700,
+  .text-emerald-600
+) {
+  color: #34d399 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-green-700,
+  .text-green-600
+) {
+  color: #4ade80 !important;
+}
+
+/* 4. Purple Accent Surfaces */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-purple-50,
+  .bg-purple-50\/30,
+  .bg-purple-50\/80,
+  .bg-purple-50\/90,
+  .bg-purple-100,
+  .bg-purple-100\/90,
+  .bg-purple-200,
+  .bg-purple-200\/60
+) {
+  background-color: rgba(88, 28, 135, 0.28) !important;
+  color: #e9d5ff !important;
+  border-color: rgba(147, 51, 234, 0.4) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-purple-100,
+  .border-purple-200,
+  .border-purple-250,
+  .border-purple-300
+) {
+  border-color: rgba(168, 85, 247, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-purple-50\/30:hover,
+  .hover\:bg-purple-100:hover,
+  .hover\:bg-purple-100\/70:hover,
+  .hover\:bg-purple-200:hover,
+  .hover\:bg-purple-200\/60:hover
+) {
+  background-color: rgba(147, 51, 234, 0.32) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-purple-950,
+  .text-purple-900,
+  .text-purple-800,
+  .text-purple-700,
+  .text-purple-700\/80,
+  .text-purple-600,
+  .hover\:text-purple-800:hover,
+  .hover\:text-purple-950:hover
+) {
+  color: #c084fc !important;
+}
+
+/* 5. Red & Rose Accent Surfaces */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-red-50,
+  .bg-red-50\/20,
+  .bg-red-50\/30,
+  .bg-red-50\/50,
+  .bg-red-50\/75,
+  .bg-red-50\/80,
+  .bg-red-50\/90,
+  .bg-red-50\/95,
+  .bg-red-100,
+  .bg-red-100\/90,
+  .bg-red-100\/95,
+  .bg-red-200,
+  .bg-red-200\/70,
+  .bg-rose-50,
+  .bg-rose-50\/90,
+  .bg-rose-50\/95,
+  .bg-rose-100
+) {
+  background-color: rgba(127, 29, 29, 0.32) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(220, 38, 38, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-red-100,
+  .border-red-200,
+  .border-red-200\/90,
+  .border-red-250,
+  .border-red-300,
+  .border-rose-200,
+  .border-rose-300,
+  .border-rose-350
+) {
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .hover\:bg-red-50:hover,
+  .hover\:bg-red-100:hover,
+  .hover\:bg-red-100\/75:hover,
+  .hover\:bg-red-200:hover,
+  .hover\:bg-rose-50:hover,
+  .hover\:bg-rose-100:hover
+) {
+  background-color: rgba(220, 38, 38, 0.32) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-red-950,
+  .text-red-900,
+  .text-red-800,
+  .text-red-700,
+  .text-red-650,
+  .text-red-600,
+  .text-red-500,
+  .hover\:text-red-600:hover,
+  .hover\:text-red-950:hover
+) {
+  color: #fca5a5 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .text-rose-950,
+  .text-rose-900,
+  .text-rose-800,
+  .text-rose-700,
+  .text-rose-600
+) {
+  color: #fda4af !important;
+}
+
+/* Native Form Controls & Scrollbars in Dark Mode */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+) {
+  background-color: var(--bg-input) !important;
+  color: var(--fg-primary) !important;
+  border-color: var(--border-main) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.2) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .custom-scrollbar::-webkit-scrollbar-track {
+  background: #020617 !important;
+  border-left-color: #1e293b !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155 !important;
+  border-color: #020617 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .custom-scrollbar {
+  scrollbar-color: #334155 #020617 !important;
+}
+
+/* === SPECIFIC DARK & DARK TEST THEME OVERRIDES === */
+
+/* 1. Player Card Lower Portion Background Corrections in Dark & Dark Test (Requirement 2 & 1) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-\[\#fffbeb\],
+  .bg-\[\#f0f9ff\],
+  .bg-\[\#faf5ff\],
+  .bg-\[\#f0fdf4\],
+  .bg-\[\#fef2f2\]
+) {
+  background-color: #0f172a !important;
+}
+
+/* To-Be Missed, File Not Found, and Invalid alert cards in Dark & Dark Test modes */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(.bg-\[\#fff1f2\], .tobe-alert-card) {
+  background-color: #28111c !important;
+  border-top-color: #e11d48 !important;
+  border-right-color: #e11d48 !important;
+  border-bottom-color: #e11d48 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .tobe-alert-card > .rounded-t.bg-slate-50 {
+  background-color: #381524 !important;
+  border-bottom: 1px solid #881337 !important;
+}
+
+/* Live_Dev Recommendation #7: Semantic Amber Missed Card in Dark & Darker modes */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .tobe-missed-amber-card {
+  background-color: #271a0c !important;
+  border-top-color: #f59e0b !important;
+  border-right-color: #f59e0b !important;
+  border-bottom-color: #f59e0b !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .tobe-missed-amber-card > .rounded-t.bg-slate-50 {
+  background-color: #36220e !important;
+  border-bottom: 1px solid #92400e !important;
+}
+
+/* Live_Dev Recommendation #4: Distinct Header Pills in Card Headers */
+.rec-distinct-header-pill {
+  border: 1px solid #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rec-distinct-header-pill {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+/* Live_Dev Recommendation #5: High-Contrast Pinned Show Banner Badges in Dark Modes */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rec-pinned-next-badge {
+  background-color: rgba(88, 28, 135, 0.55) !important;
+  color: #e9d5ff !important;
+  border-color: #a855f7 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rec-pinned-current-badge {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+  color: #e2e8f0 !important;
+  border-color: #64748b !important;
+}
+
+/* Live_Dev Recommendation #6: Dark-Safe Opacity Pill & Muted Action Button Variants */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rec-dark-safe-pills .rec-muted-action-btn {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rec-dark-safe-pills .border-slate-200\/80 {
+  border-color: #334155 !important;
+}
+
+/* Live_Dev Recommendation #8 & Dark Canvas Background: Warm Dark Mode Show Shade Separation & Darker Gray Behind Cards/Now Segments */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .tobe-timeline-canvas {
+  background-color: #020617 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .tobe-now-segment {
+  background-color: #090d16 !important;
+}
+
+:is([data-theme="dark"], .dark) .rec-warm-dark-shades {
+  --show-shade-odd-bg: #231f14;
+  --show-shade-odd-border: #9a8442;
+  --show-shade-even-bg: #11151d;
+  --show-shade-even-border: #475569;
+}
+
+[data-theme="dark-test"] .tobe-timeline-canvas {
+  --show-shade-odd-bg: #161618;
+  --show-shade-odd-border: #3f3f37;
+  --show-shade-even-bg: #23260c;
+  --show-shade-even-border: #52581B;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .rounded-t.bg-slate-100,
+  .rounded-t.bg-slate-50,
+  .rounded-t.bg-slate-100\/90
+) {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+/* Preserving top, right, and bottom border while allowing border-left-color highlight (Requirement 5) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .rounded.border.shadow-sm {
+  border-top-color: #334155;
+  border-right-color: #334155;
+  border-bottom-color: #334155;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Dynamic theme-controlled underglow shadow colors */
+.shadow-emerald-200 {
+  --tw-shadow-color: var(--underglow-emerald) !important;
+}
+.shadow-purple-200 {
+  --tw-shadow-color: var(--underglow-purple) !important;
+}
+.shadow-blue-100 {
+  --tw-shadow-color: var(--underglow-blue) !important;
+}
+
+/* 3. Calendar Admin Challenge Button in Dark & Dark Test (Requirement 4) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .admin-challenge-btn {
+  background-color: #f59e0b !important;
+  color: #020617 !important;
+  font-weight: 900 !important;
+  border: 1px solid #fcd34d !important;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .admin-challenge-btn:hover {
+  background-color: #fbbf24 !important;
+  color: #000000 !important;
+}
+
+/* 4. Log, Announcement & Calendar Grid Lines & Dividers (Requirement 6) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-grid-active,
+  .border-grid-inactive,
+  .border-b.border-grid-active,
+  .divide-grid-active > *,
+  .divide-y > *
+) {
+  border-bottom-color: #1e293b !important;
+  border-top-color: #1e293b !important;
+  border-right-color: #1e293b !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-slate-205 {
+  background-color: #0b1120 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .border.border-slate-200.rounded-xl {
+  border-color: #334155 !important;
+  background-color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .grid.bg-slate-100,
+  .py-3\.5.px-5.bg-slate-50
+) {
+  background-color: #0f172a !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-blue-500\/10 {
+  background-color: rgba(14, 116, 144, 0.3) !important;
+  color: #38bdf8 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-slate-50\/50 {
+  background-color: #020617 !important;
+  color: #94a3b8 !important;
+}
+
+/* Area 1: Top and bottom bars of the Sync folder & Setup guide popup (LocalHelpModal) applied to Dark and Dark Test */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-slate-50\/80 {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+/* Area 3: Unselected week/day and unselected Full/compact toggle buttons applied to Dark and Dark Test */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .inline-flex.bg-slate-200\/70,
+  .inline-flex.bg-slate-200
+) {
+  background-color: #020617 !important;
+  border-color: #334155 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .inline-flex.bg-slate-200\/70 button:not(.bg-white),
+  .inline-flex.bg-slate-200 button:not(.bg-white)
+) {
+  color: #94a3b8 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .inline-flex.bg-slate-200\/70 button.bg-white,
+  .inline-flex.bg-slate-200 button.bg-white
+) {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+/* Area 6 / Task C: Left Border Highlights for Log, Player, and Grid Items in Dark & Dark Test */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(.border-l-4, .border-l-\[4px\]) {
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-l-purple-500,
+  .border-l-purple-600,
+  [class*="border-l-purple"]
+) {
+  border-left-color: #c084fc !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-l-blue-500,
+  .border-l-blue-600,
+  [class*="border-l-blue"]
+) {
+  border-left-color: #60a5fa !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .border-l-emerald-500,
+  .border-l-emerald-600,
+  [class*="border-l-emerald"]
+) {
+  border-left-color: #34d399 !important;
+}
+
+/* Item 4: Google Drive Status section in Storage Folders modal/tab (Dark & Dark Test) */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-emerald-50\/60,
+  .bg-amber-50\/60
+) {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-emerald-50\/60 .text-slate-600,
+  .bg-emerald-50\/60 .text-slate-900,
+  .bg-amber-50\/60 .text-slate-600,
+  .bg-amber-50\/60 .text-slate-900
+) {
+  color: #f8fafc !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-emerald-50\/60 .text-slate-500,
+  .bg-amber-50\/60 .text-slate-500
+) {
+  color: #94a3b8 !important;
+}
+
+/* Item 5: High contrast for Connection Warning and Resource Warning banners in Dark and Dark Test */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-red-950\/60,
+  .bg-red-950\/40
+) {
+  background-color: rgba(69, 10, 10, 0.85) !important;
+  border-color: rgba(239, 68, 68, 0.6) !important;
+  color: #fecdd3 !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) :is(
+  .bg-amber-950\/60,
+  .bg-amber-950\/40
+) {
+  background-color: rgba(69, 26, 3, 0.85) !important;
+  border-color: rgba(245, 158, 11, 0.6) !important;
+  color: #fef08a !important;
+}
+
+/* Item 6: Disconnect and Retry badge & Show Slot Fallback Contrast in Dark & Dark Test */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .bg-amber-100 {
+  background-color: rgba(120, 53, 15, 0.9) !important;
+  border-color: #f59e0b !important;
+  color: #fef08a !important;
+}
+
+/* Dark Test Theme: Weekly Announcement Grid Styling */
+[data-theme="dark-test"] .grid-weekly-table-container {
+  border-color: #475569 !important; /* Crisp slate-600 outer container border */
+  background-color: #0f172a !important;
+}
+
+[data-theme="dark-test"] .grid-weekly-table th,
+[data-theme="dark-test"] .grid-weekly-table td {
+  border-color: #334155 !important; /* Crisp slate-700 vertical and horizontal grid borders */
+}
+
+[data-theme="dark-test"] .grid-weekly-table th {
+  background-color: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark-test"] .grid-weekly-table th:hover {
+  background-color: #334155 !important;
+  color: #60a5fa !important; /* Vibrant blue highlight on day header rollover */
+}
+
+[data-theme="dark-test"] .grid-weekly-table tr:hover {
+  background-color: rgba(30, 41, 59, 0.7) !important; /* Distinct row highlight on hover */
+}
+
+[data-theme="dark-test"] .grid-weekly-table td:first-child:hover {
+  background-color: #334155 !important;
+  color: #60a5fa !important; /* Vibrant blue highlight on hour row header rollover */
+}
+
+/* Inactive ("X") cells in Dark Test theme: standard un-tinted dark background, red X icon, and responsive hover state */
+[data-theme="dark-test"] .grid-weekly-cell-inactive {
+  background-color: #1e293b !important; /* Reverted background tint */
+}
+
+[data-theme="dark-test"] .grid-weekly-cell-inactive:hover {
+  background-color: rgba(220, 38, 38, 0.45) !important; /* Retained enhanced hover feedback */
+}
+
+/* Enforce vibrant Red X icon across light and dark themes */
+.grid-weekly-x-icon,
+.grid-weekly-cell-inactive svg {
+  color: #dc2626 !important;
+  stroke: #dc2626 !important;
+}
+
+[data-theme="dark-test"] .grid-weekly-x-icon,
+[data-theme="dark-test"] .grid-weekly-cell-inactive svg,
+[data-theme="dark"] .grid-weekly-x-icon,
+[data-theme="dark"] .grid-weekly-cell-inactive svg {
+  color: #f87171 !important; /* Bright coral-red X icon in dark mode */
+  stroke: #f87171 !important;
+}
+
+/* Active ("Check") cells in Dark Test theme: rich emerald green background, bright hover state */
+[data-theme="dark-test"] .grid-weekly-cell-active {
+  background-color: rgba(6, 78, 59, 0.85) !important;
+}
+
+[data-theme="dark-test"] .grid-weekly-cell-active:hover {
+  background-color: rgba(16, 185, 129, 0.7) !important;
+}
+
+.grid-weekly-check-icon,
+.grid-weekly-cell-active svg {
+  color: #059669 !important;
+  stroke: #059669 !important;
+}
+
+[data-theme="dark-test"] .grid-weekly-check-icon,
+[data-theme="dark-test"] .grid-weekly-cell-active svg,
+[data-theme="dark"] .grid-weekly-check-icon,
+[data-theme="dark"] .grid-weekly-cell-active svg {
+  color: #34d399 !important; /* Vivid emerald green check icon in dark mode */
+  stroke: #34d399 !important;
+}
+
+/* Lightweight vertical dissolve transition for playlist song card text rotation */
+@keyframes cardTextFade {
+  0% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-text-fade {
+  animation: cardTextFade 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.disable-animations .animate-card-text-fade {
+  animation: none !important;
+}
+
+/* ============================================================================
+ * ROADMAP #17: DJ ATTENTION FLASHING INDICATORS & ESCALATING CARD URGENCY
+ * Note: Essential broadcast DJ alerts are intentionally NOT suppressed by
+ * .disable-animations (which only targets non-essential decorative transitions).
+ * ============================================================================ */
+
+@keyframes ampNowAdded1A {
+  0%, 100% {
+    border-color: #059669;
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+  50% {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.55), 0 0 14px rgba(14, 165, 233, 0.45);
+  }
+}
+
+@keyframes ampNowAddedHeader1A {
+  0%, 100% {
+    background-color: #059669;
+    border-bottom-color: #10b981;
+  }
+  50% {
+    background-color: #0284c7;
+    border-bottom-color: #38bdf8;
+  }
+}
+
+@keyframes ampNowAddedBody1B {
+  0%, 100% {
+    box-shadow: inset 0 0 0 0 rgba(16, 185, 129, 0);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: inset 0 0 0 999px rgba(56, 189, 248, 0.28);
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes ampNowLeaving2A {
+  0%, 100% {
+    border-color: #059669;
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+  }
+  50% {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.65), 0 0 16px rgba(225, 29, 72, 0.5);
+  }
+}
+
+@keyframes ampNowLeavingHeader2A {
+  0%, 100% {
+    background-color: #059669;
+    border-bottom-color: #10b981;
+  }
+  50% {
+    background-color: #e11d48;
+    border-bottom-color: #fb7185;
+  }
+}
+
+@keyframes ampNowLeavingFrame2B {
+  0%, 100% {
+    border-color: #059669;
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+  50% {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.7), inset 0 0 0 2px rgba(244, 63, 94, 0.45);
+  }
+}
+
+@keyframes ampNowLeavingText2B {
+  0%, 100% {
+    color: #ffffff;
+  }
+  50% {
+    color: #fde047;
+  }
+}
+
+@keyframes ampCardEntryFlash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.75), inset 0 0 0 1px rgba(14, 165, 233, 0.5);
+  }
+}
+
+@keyframes ampCardStage2Pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.55), inset 0 0 8px rgba(16, 185, 129, 0.18);
+  }
+}
+
+@keyframes ampCardStage3Pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.15);
+    border-top-color: #f59e0b;
+    border-right-color: #f59e0b;
+    border-bottom-color: #f59e0b;
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.75), inset 0 0 10px rgba(245, 158, 11, 0.25);
+    border-top-color: #d97706;
+    border-right-color: #d97706;
+    border-bottom-color: #d97706;
+  }
+}
+
+@keyframes ampCardStage4Strobe {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.35);
+    border-top-color: #e11d48;
+    border-right-color: #e11d48;
+    border-bottom-color: #e11d48;
+  }
+  50% {
+    box-shadow: 0 0 0 3.5px rgba(244, 63, 94, 0.9), inset 0 0 14px rgba(244, 63, 94, 0.38);
+    border-top-color: #fda4af;
+    border-right-color: #fda4af;
+    border-bottom-color: #fda4af;
+  }
+}
+
+/* Override .disable-animations for essential DJ broadcast attention alerts */
+:root {
+  --amp-pulse-duration: 1s;
+}
+
+/* Synchronize any .animate-pulse inside To-Be timeline to the unified 1s beat */
+.tobe-timeline-canvas .animate-pulse,
+.disable-animations.opt-css-animations .tobe-timeline-canvas .animate-pulse {
+  animation-duration: var(--amp-pulse-duration, 1s) !important;
+  animation-timing-function: ease-in-out !important;
+}
+
+/* #1 Merged (1A Header & Frame Halo + 1B Interior Body Wash synchronized on 1s master beat) */
+.amp-now-flash-added-merged,
+.disable-animations.opt-css-animations .amp-now-flash-added-merged {
+  animation: ampNowAdded1A var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+.amp-now-flash-added-merged > .amp-now-header,
+.disable-animations.opt-css-animations .amp-now-flash-added-merged > .amp-now-header {
+  animation: ampNowAddedHeader1A var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+.amp-now-flash-added-merged .amp-now-body,
+.disable-animations.opt-css-animations .amp-now-flash-added-merged .amp-now-body {
+  animation: ampNowAddedBody1B var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* #2 Option 2A (Synchronized on 1s master beat) */
+.amp-now-flash-leaving-2a,
+.disable-animations.opt-css-animations .amp-now-flash-leaving-2a {
+  animation: ampNowLeaving2A var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+.amp-now-flash-leaving-2a > .amp-now-header,
+.disable-animations.opt-css-animations .amp-now-flash-leaving-2a > .amp-now-header {
+  animation: ampNowLeavingHeader2A var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* #2 Pause Gap Highlight "ON" State (Stays full highlighted during pause gap) */
+.amp-now-static-leaving-2a {
+  border-color: #e11d48 !important;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.65), 0 0 16px rgba(225, 29, 72, 0.5) !important;
+}
+
+.amp-now-static-leaving-2a > .amp-now-header {
+  background-color: #e11d48 !important;
+  border-bottom-color: #fb7185 !important;
+}
+
+/* Per-Card Animated Urgency Classes (All locked to the same 1s master beat) */
+.amp-card-entry-pulse,
+.disable-animations.opt-css-animations .amp-card-entry-pulse {
+  animation: ampCardEntryFlash var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* Stage 2 (Due): Border-only pulse (locked to 1s master beat) */
+.amp-card-stage2-pulse,
+.disable-animations.opt-css-animations .amp-card-stage2-pulse {
+  animation: ampCardStage2Pulse var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* Stage 3 (Amber / Overdue): Border-only amber flash (locked to 1s master beat) */
+.amp-card-stage3-pulse,
+.disable-animations.opt-css-animations .amp-card-stage3-pulse {
+  animation: ampCardStage3Pulse var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* Stage 4 (Leaving / Rose): Full urgent rose surface + strobe (locked to 1s master beat) */
+.amp-card-stage4-strobe,
+.disable-animations.opt-css-animations .amp-card-stage4-strobe {
+  animation: ampCardStage4Strobe var(--amp-pulse-duration, 1s) ease-in-out infinite !important;
+}
+
+/* #4 Blink-Only Mode: 0.5s Full On / 0.5s Full Off with zero intermediate transition color calculations */
+.amp-blink-only-mode *,
+.amp-blink-only-mode *::before,
+.amp-blink-only-mode *::after {
+  transition: none !important;
+}
+
+.amp-blink-only-mode .animate-pulse,
+.amp-blink-only-mode .amp-now-flash-added-merged,
+.amp-blink-only-mode .amp-now-flash-added-merged > .amp-now-header,
+.amp-blink-only-mode .amp-now-flash-added-merged .amp-now-body,
+.amp-blink-only-mode .amp-now-flash-leaving-2a,
+.amp-blink-only-mode .amp-now-flash-leaving-2a > .amp-now-header,
+.amp-blink-only-mode .amp-card-entry-pulse,
+.amp-blink-only-mode .amp-card-stage2-pulse,
+.amp-blink-only-mode .amp-card-stage3-pulse,
+.amp-blink-only-mode .amp-card-stage4-strobe,
+.disable-animations.opt-css-animations.amp-blink-only-mode .animate-pulse,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-now-flash-added-merged,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-now-flash-added-merged > .amp-now-header,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-now-flash-added-merged .amp-now-body,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-now-flash-leaving-2a,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-now-flash-leaving-2a > .amp-now-header,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-card-entry-pulse,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-card-stage2-pulse,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-card-stage3-pulse,
+.disable-animations.opt-css-animations.amp-blink-only-mode .amp-card-stage4-strobe,
+.disable-animations.opt-css-animations .amp-blink-only-mode .animate-pulse,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-now-flash-added-merged,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-now-flash-added-merged > .amp-now-header,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-now-flash-added-merged .amp-now-body,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-now-flash-leaving-2a,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-now-flash-leaving-2a > .amp-now-header,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-card-entry-pulse,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-card-stage2-pulse,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-card-stage3-pulse,
+.disable-animations.opt-css-animations .amp-blink-only-mode .amp-card-stage4-strobe {
+  animation-timing-function: steps(1, end) !important;
+  transition: none !important;
+}
+
+.tobe-card-urgency-4 {
+  background-color: #fff1f2 !important;
+  border-top-color: #e11d48 !important;
+  border-right-color: #e11d48 !important;
+  border-bottom-color: #e11d48 !important;
+}
+
+.tobe-card-urgency-4 > .rounded-t {
+  background-color: #ffe4e6 !important;
+  border-bottom-color: #fda4af !important;
+}
+
+[data-theme="dark"] .tobe-card-urgency-4,
+.dark .tobe-card-urgency-4,
+[data-theme="dark-test"] .tobe-card-urgency-4 {
+  background-color: #380e1e !important;
+  border-top-color: #f43f5e !important;
+  border-right-color: #f43f5e !important;
+  border-bottom-color: #f43f5e !important;
+}
+
+[data-theme="dark"] .tobe-card-urgency-4 > .rounded-t,
+.dark .tobe-card-urgency-4 > .rounded-t,
+[data-theme="dark-test"] .tobe-card-urgency-4 > .rounded-t {
+  background-color: #501229 !important;
+  border-bottom-color: #be123c !important;
+}
+
+[data-theme="dark"] .tobe-card-urgency-4 .text-rose-700,
+.dark .tobe-card-urgency-4 .text-rose-700,
+[data-theme="dark-test"] .tobe-card-urgency-4 .text-rose-700,
+[data-theme="dark"] .tobe-card-urgency-4 .text-rose-900,
+.dark .tobe-card-urgency-4 .text-rose-900,
+[data-theme="dark-test"] .tobe-card-urgency-4 .text-rose-900 {
+  color: #fecdd3 !important;
+}
+
+[data-theme="dark"] .tobe-card-urgency-4 .text-rose-600,
+.dark .tobe-card-urgency-4 .text-rose-600,
+[data-theme="dark-test"] .tobe-card-urgency-4 .text-rose-600 {
+  color: #fb7185 !important;
+}
+
+/* === FILE MANAGER (#26) SECTION HEADERS & TINTED ALTERNATING DATA ROWS === */
+:root, [data-theme="light"] {
+  --fm-row-selected-bg: #93c5fd;
+  --fm-row-selected-hover-bg: #60a5fa;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) {
+  --fm-row-selected-bg: #1e40af;
+  --fm-row-selected-hover-bg: #1d4ed8;
+}
+
+/* 1. Never Used (Slate) */
+.fm-sec-header-never {
+  background-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+.fm-sec-header-never:hover {
+  background-color: #bcc8d8 !important;
+}
+.fm-row-never-even {
+  --fm-row-base: #f1f5f9;
+  background-color: var(--fm-row-base);
+}
+.fm-row-never-odd {
+  --fm-row-base: #e2e8f0;
+  background-color: var(--fm-row-base);
+}
+.fm-row-never-even:hover,
+.fm-row-never-odd:hover {
+  background-color: #dbeafe !important;
+}
+
+/* 2. Current (Emerald) */
+.fm-sec-header-current {
+  background-color: #6ee7b7 !important;
+  color: #064e3b !important;
+  border-color: #34d399 !important;
+}
+.fm-sec-header-current:hover {
+  background-color: #5eead4 !important;
+}
+.fm-row-current-even {
+  --fm-row-base: #ecfdf5;
+  background-color: var(--fm-row-base);
+}
+.fm-row-current-odd {
+  --fm-row-base: #d1fae5;
+  background-color: var(--fm-row-base);
+}
+.fm-row-current-even:hover,
+.fm-row-current-odd:hover {
+  background-color: #a7f3d0 !important;
+}
+
+/* 3. Past / Ended (Amber) */
+.fm-sec-header-past {
+  background-color: #fcd34d !important;
+  color: #451a03 !important;
+  border-color: #f59e0b !important;
+}
+.fm-sec-header-past:hover {
+  background-color: #fbbf24 !important;
+}
+.fm-row-past-even {
+  --fm-row-base: #fffbeb;
+  background-color: var(--fm-row-base);
+}
+.fm-row-past-odd {
+  --fm-row-base: #fef3c7;
+  background-color: var(--fm-row-base);
+}
+.fm-row-past-even:hover,
+.fm-row-past-odd:hover {
+  background-color: #fde68a !important;
+}
+
+/* 4. Archived (Indigo) */
+.fm-sec-header-archived {
+  background-color: #a5b4fc !important;
+  color: #1e1b4b !important;
+  border-color: #818cf8 !important;
+}
+.fm-sec-header-archived:hover {
+  background-color: #93a3f8 !important;
+}
+.fm-row-archived-even {
+  --fm-row-base: #eef2ff;
+  background-color: var(--fm-row-base);
+}
+.fm-row-archived-odd {
+  --fm-row-base: #e0e7ff;
+  background-color: var(--fm-row-base);
+}
+.fm-row-archived-even:hover,
+.fm-row-archived-odd:hover {
+  background-color: #c7d2fe !important;
+}
+
+/* 5. Deleted (Rose) */
+.fm-sec-header-deleted {
+  background-color: #fda4af !important;
+  color: #4c0519 !important;
+  border-color: #fb7185 !important;
+}
+.fm-sec-header-deleted:hover {
+  background-color: #fb8da0 !important;
+}
+.fm-row-deleted-even {
+  --fm-row-base: #fff1f2;
+  background-color: var(--fm-row-base);
+}
+.fm-row-deleted-odd {
+  --fm-row-base: #ffe4e6;
+  background-color: var(--fm-row-base);
+}
+.fm-row-deleted-even:hover,
+.fm-row-deleted-odd:hover {
+  background-color: #fecdd3 !important;
+}
+
+/* Dark Mode Section Headers & Tinted Alternating Data Rows */
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-never {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-never:hover {
+  background-color: #475569 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-never-even {
+  --fm-row-base: #131c2e;
+  background-color: var(--fm-row-base) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-never-odd {
+  --fm-row-base: #1e293b;
+  background-color: var(--fm-row-base) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-current {
+  background-color: #065f46 !important;
+  color: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-current:hover {
+  background-color: #047857 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-current-even {
+  --fm-row-base: #06281f;
+  background-color: var(--fm-row-base) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-current-odd {
+  --fm-row-base: #08382b;
+  background-color: var(--fm-row-base) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-past {
+  background-color: #78350f !important;
+  color: #fef3c7 !important;
+  border-color: #b45309 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-past:hover {
+  background-color: #92400e !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-past-even {
+  --fm-row-base: #271709;
+  background-color: var(--fm-row-base) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-past-odd {
+  --fm-row-base: #361f0b;
+  background-color: var(--fm-row-base) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-archived {
+  background-color: #3730a3 !important;
+  color: #e0e7ff !important;
+  border-color: #4f46e5 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-archived:hover {
+  background-color: #4338ca !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-archived-even {
+  --fm-row-base: #161638;
+  background-color: var(--fm-row-base) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-archived-odd {
+  --fm-row-base: #1f1e4d;
+  background-color: var(--fm-row-base) !important;
+}
+
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-deleted {
+  background-color: #881337 !important;
+  color: #ffe4e6 !important;
+  border-color: #be123c !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-sec-header-deleted:hover {
+  background-color: #9f1239 !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-deleted-even {
+  --fm-row-base: #2b0b17;
+  background-color: var(--fm-row-base) !important;
+}
+:is([data-theme="dark"], .dark, [data-theme="dark-test"]) .fm-row-deleted-odd {
+  --fm-row-base: #3b0f1f;
+  background-color: var(--fm-row-base) !important;
+}
+
+/* Selected Row & Post-Move Halfway Highlighted Row */
+.fm-row-selected {
+  background-color: var(--fm-row-selected-bg) !important;
+}
+.fm-row-selected:hover {
+  background-color: var(--fm-row-selected-hover-bg) !important;
+}
+.fm-row-just-moved {
+  background-color: color-mix(in srgb, var(--fm-row-selected-bg) 50%, var(--fm-row-base, #ffffff)) !important;
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+.fm-row-just-moved:hover {
+  background-color: color-mix(in srgb, var(--fm-row-selected-bg) 65%, var(--fm-row-base, #ffffff)) !important;
+}

@@ -1,0 +1,105 @@
+name: Build/Release Electron App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      os_target:
+        description: 'Target runner OS'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - windows-only
+          - macos-only
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+
+    strategy:
+      max-parallel: 1
+      matrix:
+        os: ${{ fromJSON(inputs.os_target == 'windows-only' && '["windows-latest"]' || (inputs.os_target == 'macos-only' && '["macos-latest"]' || '["windows-latest", "macos-latest"]')) }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Resolve Release Metadata & Pre-Release Flags
+        id: meta
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ref = process.env.GITHUB_REF || "";
+            const pkg = JSON.parse(fs.readFileSync("./package.json", "utf8"));
+            const tag = ref.startsWith("refs/tags/")
+              ? ref.replace("refs/tags/", "")
+              : "v" + String(pkg.version || "").trim();
+
+            const isPrerelease = tag.includes("-");
+            const makeLatest = !isPrerelease;
+
+            let releaseTitle = `AMP ${tag}`;
+            if (/-beta(?:\.|$)/i.test(tag)) {
+              releaseTitle = `AMP ${tag} (Beta)`;
+            } else if (/-rc(?:\.|$)/i.test(tag)) {
+              releaseTitle = `AMP ${tag} (RC)`;
+            } else if (/-alpha(?:\.|$)/i.test(tag)) {
+              releaseTitle = `AMP ${tag} (Alpha)`;
+            } else if (/-test(?:\.|$)/i.test(tag)) {
+              releaseTitle = `AMP ${tag} (Private Test)`;
+            } else if (isPrerelease) {
+              releaseTitle = `AMP ${tag} (Pre-release)`;
+            }
+
+            const out = [
+              `tag=${tag}`,
+              `is_prerelease=${isPrerelease}`,
+              `make_latest=${makeLatest}`,
+              `release_title=${releaseTitle}`
+            ].join("\n") + "\n";
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, out);
+            console.log("Resolved Release Metadata:", { tag, isPrerelease, makeLatest, releaseTitle });
+          '
+
+      - name: Build Electron App
+        run: npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Publish Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.release_title }}
+          prerelease: ${{ steps.meta.outputs.is_prerelease }}
+          make_latest: ${{ steps.meta.outputs.make_latest }}
+          generate_release_notes: true
+          fail_on_unmatched_files: false
+          files: |
+            release/*.dmg
+            release/*.exe
+            release/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
