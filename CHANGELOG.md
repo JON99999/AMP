@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-12-01
+
+### Fixed & Improved
+- **Live Narrow Header Stability**: Locked `"Live Broadcast"` to a single non-wrapping line and applied tabular numerals with a fixed width to `"Refresh: m:ss"` in the 250px `AMP Live` header to eliminate 1-line/2-line jitter as the countdown ticks.
+- **Live Next-Announcement Display**: Replaced misleading `"No upcoming announcements scheduled"` / `"No future items in window"` copy when the short display buffer is empty with `"Next Announcement: h:mm AM/PM"` (resolved across the full schedule), substituting the date when the next announcement is more than 12 hours away on a future day.
+- **Slow-Sync Loading Action Copy**: Renamed `"Just Show Me Anyway"` to `"Use AMP while data loads"`.
+- **Admin New-Station Folder Seeding (`#160`)**: Added an `AMP Admin`-only `"Create New AMP Folder"` secondary action (with width-responsive shortening to `"New AMP Folder"` / `"New Folder"` / `"New"`) on the Missing Folders prompt, backed by a multi-exit confirmation modal with existing-content/disconnected-drive cautions and automatic seeding of `media_announcements/archived/` and `media_announcements/deleted_in_AMP_OK_to_purge/`.
+- **On-Demand Update Check (`#166`)**: Added `Help -> Check for Updates...` in the desktop menu bar to check GitHub's latest AMP release strictly on user click (never background polling) and link to `https://get-amp.pages.dev/`.
+- **Admin Editor & Help Polish (`#154`, `#155`, `#156`)**: Added hover tooltips to locked past-play gate Start inputs, updated `Msgs` presets to `"1 week"` / `"2 weeks"` with blank default End Date and a missing-date save confirmation, replaced the empty-body inline notice with a challenge modal, renamed `"Test Pop-up"` to `"Preview"`, and fixed the Microsoft OneDrive download link typo (`microsoft-365`) in `LocalHelpModal`.
+- **Documentation & Manual Sweep**: Updated `README.md`, `docs/manual/versions.json` (`1.0.1`), and User Manual chapters `03`, `04`, `08`, and `09` to document `"Create New AMP Folder"`, `"Next Announcement"` display, `"Use AMP while data loads"`, and on-demand `"Check for Updates..."`.
+- **CI Release Verification Gate (`#163`)**: Added a prerequisite `verify` job in `.github/workflows/sync-public.yml` running version alignment, TypeScript lint, production build, and schema-upgrade verification before public sync.
+
+---
+
 ## [1.0.0] - 2026-11-30
 
 ### Initial Public Release

@@ -3835,6 +3835,7 @@ export default function PlayerTab({
             return (
               <PlayerLiveTimelineView
                 timeline={timeline}
+                announcements={announcements}
                 shows={shows}
                 effectiveShow={effectiveShow}
                 logs={logs}

@@ -13,6 +13,7 @@ The **Player** tab is your home base on the air. It shows the active show and ev
   - **Played [time]** / **Read [time]**: Spot completed and written to the log.
   - **Missed**: Scheduled window passed without a logged play or read.
   - **File not found.** (with **Get Help**): Audio or script file could not be found in `media_announcements/`.
+- **Next Announcement Indicator**: When no spots are due in your immediate **Now** or **Future** display window, **Live** mode displays **Next Announcement: h:mm AM/PM** (or substitutes the date if the next scheduled announcement is more than 12 hours away on a future day; hover for the full date and time).
 
 <!-- SCREENSHOT: v1.0-05-player-anatomy.png -->
 

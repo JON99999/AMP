@@ -4,7 +4,7 @@ Use the practice packs and short video walkthroughs below to learn AMP at your o
 
 ## Downloadable Practice Packs (`v1.0`)
 
-Each practice pack is a self-contained, fictional parody radio station using AMP `v1.0.0`'s 5-folder layout (`settings/`, `logs/`, `media_announcements/`, `media_evergreens/`, `media_shows/`) with spoken-word `.mp3` spots and `.txt` live-read scripts:
+Each practice pack is a self-contained, fictional parody radio station using AMP `v1.0.x`'s 5-folder layout (`settings/`, `logs/`, `media_announcements/`, `media_evergreens/`, `media_shows/`) with spoken-word `.mp3` spots and `.txt` live-read scripts:
 
 - **WKRP 1530 AM (`AMP_Demo_WKRP_v1.0.zip`)** — Classic rock & talk parody (*Dr. Johnny Fever*, *Venus Flytrap*, *Les Nessman*, *Red Wigglers*).
   Download: [https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_WKRP_v1.0.zip](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_WKRP_v1.0.zip)

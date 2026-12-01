@@ -8,7 +8,7 @@ Inside your root **AMP FOLDER**, AMP organizes station data into five standard s
 
 - **`settings/`**: `announcements.json`, `shows.json`, `station_settings.json`, and `backups/`
 - **`logs/`**: `logs.json` and `loghistory/`
-- **`media_announcements/`**: Prerecorded `.mp3` spots and live-read script files (`.txt`, `.md`, `.pdf`, or images)
+- **`media_announcements/`**: Prerecorded `.mp3` spots and live-read script files (`.txt`, `.md`, `.pdf`, or images), plus `archived/` and `deleted_in_AMP_OK_to_purge/` subfolders
 - **`media_evergreens/`**: Evergreen music and filler audio
 - **`media_shows/`**: Show audio folders and `.m3u` playlists
 
@@ -24,6 +24,15 @@ Inside your root **AMP FOLDER**, AMP organizes station data into five standard s
 <!-- SCREENSHOT: v1.0-03-first-launch-folders.png -->
 
 > **NOTE:** Most stations keep their root **AMP FOLDER** inside a synced drive (such as Google Drive for Desktop or Dropbox) so every studio computer stays in sync automatically.
+
+## Starting a Brand-New Station (AMP Admin)
+
+If you are setting up a brand-new station folder in **AMP Admin** and select an empty or not-yet-created path:
+
+1. Click **Save and Close** in **Settings & Storage Folders**.
+2. On the **Missing Folders / Files Detected** prompt, click **Create New AMP Folder** (available in **AMP Admin** only).
+3. Review the target path and any safety cautions in the **Confirm: Create New AMP Folder** prompt, then click **Yes, Create Folder**.
+4. AMP creates the missing 5-folder layout (including `media_announcements/archived/` and `media_announcements/deleted_in_AMP_OK_to_purge/`) and blank `announcements.json`, `shows.json`, and `logs.json` files without overwriting any existing files.
 
 ## Checking Your Connection
 

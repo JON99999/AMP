@@ -94,6 +94,8 @@ export default function AdminMessageEditorModal({
   const [privacyDisclaimerMode, setPrivacyDisclaimerMode] = useState<'before' | 'after' | null>(null);
   const [hasShownPreEditPrivacyNotice, setHasShownPreEditPrivacyNotice] = useState(false);
   const [pendingSaveMessage, setPendingSaveMessage] = useState<AdminMessage | null>(null);
+  const [showEmptyBodyChallenge, setShowEmptyBodyChallenge] = useState(false);
+  const [showMissingDatesChallenge, setShowMissingDatesChallenge] = useState(false);
 
   const editorRef = useRef<HTMLDivElement | null>(null);
   const activeShowsRef = useRef<Show[]>(activeShows);
@@ -104,12 +106,16 @@ export default function AdminMessageEditorModal({
       setPrivacyDisclaimerMode(null);
       setPendingSaveMessage(null);
       setHasShownPreEditPrivacyNotice(false);
+      setShowEmptyBodyChallenge(false);
+      setShowMissingDatesChallenge(false);
       return;
     }
     setValidationError(null);
     setShowPickerSearch('');
     setShowPreviewModal(false);
     setPendingSaveMessage(null);
+    setShowEmptyBodyChallenge(false);
+    setShowMissingDatesChallenge(false);
 
     const allActiveIds = activeShowsRef.current.map((sh) => sh.id);
     const activeIdSet = new Set(allActiveIds);
@@ -144,17 +150,7 @@ export default function AdminMessageEditorModal({
       }
 
       setStartDate(isReuse ? '' : seedMsg.startDate || '');
-      const isReuseAllShows =
-        isReuse &&
-        !isStartup &&
-        (seedMsg.targetScope === 'all_shows' || seedMsg.targetScope === 'time_window');
-      setEndDate(
-        isReuse
-          ? isReuseAllShows
-            ? getOffsetEndDatetimeLocal(14)
-            : ''
-          : seedMsg.endDate || ''
-      );
+      setEndDate(isReuse ? '' : seedMsg.endDate || '');
       setOnlyShowOnce(seedMsg.clearMode !== 'date_range');
       setTimeout(() => {
         if (editorRef.current) {
@@ -169,12 +165,11 @@ export default function AdminMessageEditorModal({
       if (initialTargetShowId && activeIdSet.has(initialTargetShowId)) {
         setTargetShowIds([initialTargetShowId]);
         startsAsTargetedShows = allActiveIds.length > 1;
-        setEndDate('');
       } else {
         setTargetShowIds(allActiveIds);
-        setEndDate(getOffsetEndDatetimeLocal(14));
       }
       setStartDate('');
+      setEndDate('');
       setOnlyShowOnce(true);
       setTimeout(() => {
         if (editorRef.current) {
@@ -333,6 +328,18 @@ export default function AdminMessageEditorModal({
     };
   };
 
+  const proceedSaveMessage = async (nextMsg: AdminMessage) => {
+    if (
+      nextMsg.targetScope === 'single_show' ||
+      nextMsg.targetScope === 'selected_shows'
+    ) {
+      setPendingSaveMessage(nextMsg);
+      setPrivacyDisclaimerMode('after');
+      return;
+    }
+    await onSave(nextMsg);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setValidationError(null);
@@ -343,7 +350,7 @@ export default function AdminMessageEditorModal({
       return;
     }
     if (!bodyMd) {
-      setValidationError('Enter message text in the Edit Text area.');
+      setShowEmptyBodyChallenge(true);
       return;
     }
     if (deliveryMode === 'shows' && selectedActiveShowIds.length === 0) {
@@ -356,15 +363,21 @@ export default function AdminMessageEditorModal({
     }
 
     const nextMsg = buildDraftMessage();
-    if (
-      nextMsg.targetScope === 'single_show' ||
-      nextMsg.targetScope === 'selected_shows'
-    ) {
+    if (!startDatePart && !endDatePart) {
       setPendingSaveMessage(nextMsg);
-      setPrivacyDisclaimerMode('after');
+      setShowMissingDatesChallenge(true);
       return;
     }
-    await onSave(nextMsg);
+    await proceedSaveMessage(nextMsg);
+  };
+
+  const handleConfirmMissingDatesSave = async () => {
+    const msgToSave = pendingSaveMessage;
+    setShowMissingDatesChallenge(false);
+    setPendingSaveMessage(null);
+    if (msgToSave) {
+      await proceedSaveMessage(msgToSave);
+    }
   };
 
   const handleConfirmPrivacyDisclaimer = async () => {
@@ -712,7 +725,7 @@ export default function AdminMessageEditorModal({
                       title="Set expiration to 1 week from today"
                       className="px-1.5 py-0.5 bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-300 rounded text-[10px] font-bold cursor-pointer"
                     >
-                      +1 Wk
+                      1 week
                     </button>
                     <button
                       type="button"
@@ -720,7 +733,7 @@ export default function AdminMessageEditorModal({
                       title="Set expiration to 2 weeks from today"
                       className="px-1.5 py-0.5 bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-300 rounded text-[10px] font-bold cursor-pointer"
                     >
-                      +2 Wk
+                      2 weeks
                     </button>
                     {endDate && (
                       <button
@@ -749,9 +762,6 @@ export default function AdminMessageEditorModal({
                       type="button"
                       onClick={() => {
                         setTargetShowIds(activeShows.map((s) => s.id));
-                        if (isNew && !endDate) {
-                          setEndDate(getOffsetEndDatetimeLocal(14));
-                        }
                       }}
                       className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded text-xs font-bold cursor-pointer"
                     >
@@ -886,7 +896,7 @@ export default function AdminMessageEditorModal({
                 className="px-2.5 py-1 bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 rounded text-xs font-black uppercase tracking-wider flex items-center gap-1 cursor-pointer shadow-2xs"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>Test Pop-up</span>
+                <span>Preview</span>
               </button>
             </div>
 
@@ -956,6 +966,77 @@ export default function AdminMessageEditorModal({
         isPreview={true}
         onClose={() => setShowPreviewModal(false)}
       />
+
+      {/* Empty Message Text Challenge Modal (#156) */}
+      {showEmptyBodyChallenge && (
+        <div className="fixed inset-0 z-[140] flex items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-xl border-2 border-red-500 shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="px-4 py-2.5 bg-red-600 text-white flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span className="text-xs font-black uppercase tracking-wider">
+                Message Text Required
+              </span>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm font-bold text-slate-900 leading-relaxed">
+                Enter message text in the Edit Message Text area before saving.
+              </p>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowEmptyBodyChallenge(false);
+                    setTimeout(() => editorRef.current?.focus(), 0);
+                  }}
+                  className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer shadow-xs"
+                >
+                  OK
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Missing Start & End Date Save Warning Modal (#155) */}
+      {showMissingDatesChallenge && (
+        <div className="fixed inset-0 z-[140] flex items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-xl border-2 border-amber-500 shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="px-4 py-2.5 bg-amber-600 text-white flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span className="text-xs font-black uppercase tracking-wider">
+                No Start or End Date Set
+              </span>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm font-bold text-slate-900 leading-relaxed">
+                No start or end date is set. This message will remain active immediately with no expiration date.
+              </p>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={() => {
+                    setShowMissingDatesChallenge(false);
+                    setPendingSaveMessage(null);
+                  }}
+                  className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                >
+                  Go Back
+                </button>
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={handleConfirmMissingDatesSave}
+                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer shadow-xs disabled:opacity-50"
+                >
+                  Save Anyway
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Non-Private Targeted Message Disclaimer (Before & After Editing) */}
       {privacyDisclaimerMode && (

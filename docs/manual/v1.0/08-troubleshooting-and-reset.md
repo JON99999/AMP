@@ -11,7 +11,7 @@ AMP is designed to protect your broadcast if a shared drive disconnects or a loc
 
 <!-- SCREENSHOT: v1.0-13-connection-lost-overlay.png -->
 
-> **NOTE:** If an audio track is already playing when a drive hiccups, AMP lets the current spot finish cleanly.
+> **NOTE:** If an audio track is already playing when a drive hiccups, AMP lets the current spot finish cleanly. If a slow cloud drive triggers a startup retry dialog, you can click **Use AMP while data loads** to view the interface while files finish syncing.
 
 ## Resetting Preferences Without Losing Your Folders
 
@@ -25,6 +25,13 @@ If AMP feels stuck after an upgrade or displays stale cached audio:
 <!-- SCREENSHOT: v1.0-14-maintenance-reset.png -->
 
 > **WARNING:** Only click **Factory Reset** (**Full Factory Reset**) if you want to clear all saved folder links and restart AMP in an unconfigured state. Neither **Reset Prefs** nor **Factory Reset** deletes files inside your station's shared folder.
+
+## Checking for Updates
+
+AMP never polls the internet for software updates in the background during broadcasts. Whenever you want to check for a newer release manually:
+
+1. Open **Help -> Check for Updates...** in the top menu bar (on Windows or macOS).
+2. AMP compares your installed version against the latest public release on GitHub and offers a direct link to [https://get-amp.pages.dev/](https://get-amp.pages.dev/) if an update is available.
 
 ## Getting Help & Official Links
 

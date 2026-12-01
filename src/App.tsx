@@ -3219,9 +3219,9 @@ export default function App() {
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col py-0.5">
-                <p className="text-xs uppercase text-purple-600 font-black tracking-widest leading-none flex items-center gap-1.5 mb-1">
-                  <RadioTower className="w-3.5 h-3.5 animate-pulse" />
+              <div className="flex flex-col py-0.5 min-w-0">
+                <p className="text-xs uppercase text-purple-600 font-black tracking-tight leading-none flex items-center gap-1.5 mb-1 whitespace-nowrap">
+                  <RadioTower className="w-3.5 h-3.5 animate-pulse shrink-0" />
                   Live Broadcast
                 </p>
                 <div className="flex items-center gap-1.5 mt-0.5">
@@ -3238,7 +3238,7 @@ export default function App() {
             <div className="flex items-center gap-2 font-sans shrink-0">
               {playMode === "Live" && (
                 <div className="flex items-center gap-2 live-refresh-container">
-                  <p className="text-xs uppercase text-purple-600 font-black tracking-tight leading-none whitespace-nowrap">
+                  <p className="text-xs uppercase text-purple-600 font-black tracking-tight leading-none whitespace-nowrap tabular-nums min-w-[78px] text-right">
                     Refresh: {formatCountdown(countdown)}
                   </p>
                   <button

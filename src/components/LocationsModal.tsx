@@ -192,7 +192,16 @@ export const LocationsModal: React.FC<LocationsModalProps> = ({
   onSaveLocations,
   windowSize,
 }) => {
-  const isNarrow = (windowSize?.width ?? (typeof window !== "undefined" ? window.innerWidth : 1024)) < 540;
+  const windowWidth = windowSize?.width ?? (typeof window !== "undefined" ? window.innerWidth : 1024);
+  const isNarrow = windowWidth < 540;
+  const createNewAmpFolderLabel =
+    windowWidth >= 460
+      ? "Create New AMP Folder"
+      : windowWidth >= 360
+        ? "New AMP Folder"
+        : windowWidth >= 300
+          ? "New Folder"
+          : "New";
   const isMacOS = typeof navigator !== "undefined" && /(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent || navigator.platform || "");
   const trimmedAmpPath = (draftLocalPathAmp || "").trim().replace(/[/\\]+$/, "");
   const ampPathSegments = trimmedAmpPath ? trimmedAmpPath.split(/[/\\]/).filter(Boolean) : [];
@@ -202,7 +211,14 @@ export const LocationsModal: React.FC<LocationsModalProps> = ({
 
   const [showClearOverridesModal, setShowClearOverridesModal] = useState(false);
   const [showMissingModal, setShowMissingModal] = useState(false);
-  const [missingCheckData, setMissingCheckData] = useState<{ missingItems: string[]; targetFolderDesc: string } | null>(null);
+  const [showCreateNewConfirm, setShowCreateNewConfirm] = useState(false);
+  const [missingCheckData, setMissingCheckData] = useState<{
+    missingItems: string[];
+    existingItems?: string[];
+    rootExists?: boolean;
+    hasExistingNonEmptyContent?: boolean;
+    targetFolderDesc: string;
+  } | null>(null);
   const [isCheckingMissing, setIsCheckingMissing] = useState(false);
   const [firstRunContactDraft, setFirstRunContactDraft] = useState("");
   const [isSavingFirstRunContact, setIsSavingFirstRunContact] = useState(false);
@@ -303,12 +319,16 @@ export const LocationsModal: React.FC<LocationsModalProps> = ({
         if (data.hasMissing) {
           setMissingCheckData({
             missingItems: data.missingItems || [],
+            existingItems: Array.isArray(data.existingItems) ? data.existingItems : [],
+            rootExists: typeof data.rootExists === "boolean" ? data.rootExists : undefined,
+            hasExistingNonEmptyContent: Boolean(data.hasExistingNonEmptyContent),
             targetFolderDesc:
               data.targetFolderDesc ||
               (locationMode === "Local"
                 ? draftLocalPathAmp || "target folder"
                 : draftDriveFolderAmp || "target Google Drive folder"),
           });
+          setShowCreateNewConfirm(false);
           setShowMissingModal(true);
           return;
         }
@@ -1610,17 +1630,191 @@ export const LocationsModal: React.FC<LocationsModalProps> = ({
                 <h3 className="text-xs font-black uppercase text-amber-700 tracking-wider">
                   Missing Folders / Files Detected
                 </h3>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed font-medium">
-                Did not find {formatMissingList(missingCheckData.missingItems)} in folders {missingCheckData.targetFolderDesc}. Please pick or browse for a valid existing folder location.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-2 justify-end pt-2 border-t border-slate-200">
                 <button
                   type="button"
-                  onClick={() => setShowMissingModal(false)}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase rounded shadow transition cursor-pointer"
+                  onClick={() => {
+                    setShowCreateNewConfirm(false);
+                    setShowMissingModal(false);
+                  }}
+                  title="Close and return to Folders"
+                  className="text-slate-400 hover:text-slate-700 transition cursor-pointer"
                 >
-                  Pick / Edit Folders
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="space-y-2.5">
+                <p className="text-xs text-slate-700 leading-relaxed font-medium break-words">
+                  Did not find {formatMissingList(missingCheckData.missingItems)} in{" "}
+                  <span className="font-mono text-slate-900">{missingCheckData.targetFolderDesc}</span>.
+                  Please pick or browse for a valid existing station folder location.
+                </p>
+                {isAdminApp && (
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Setting up a brand-new station? Choose{" "}
+                    <span className="font-semibold text-slate-800">Create New AMP Folder</span>{" "}
+                    to review and seed empty station folders and blank data files.
+                  </p>
+                )}
+              </div>
+              <div
+                className={cn(
+                  "flex items-center gap-2 pt-2 border-t border-slate-200",
+                  isAdminApp ? "justify-between" : "justify-end"
+                )}
+              >
+                {isAdminApp && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCreateNewConfirm(true)}
+                    title="Create New AMP Folder"
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold uppercase rounded border border-slate-300 transition cursor-pointer whitespace-nowrap"
+                  >
+                    {createNewAmpFolderLabel}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowCreateNewConfirm(false);
+                    setShowMissingModal(false);
+                  }}
+                  title="Pick / Edit Folders"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase rounded shadow transition cursor-pointer whitespace-nowrap"
+                >
+                  {windowWidth < 300 ? "Pick Folders" : "Pick / Edit Folders"}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Step 2 Safety Confirmation Modal for Create New AMP Folder (AMP Admin Only, #160) */}
+      <AnimatePresence>
+        {isAdminApp && showCreateNewConfirm && missingCheckData && (
+          <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white border border-amber-300 rounded-xl max-w-md w-full overflow-hidden text-slate-900 flex flex-col max-h-[88vh] shadow-2xl"
+            >
+              <div className="px-4 py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
+                  <h3 className="text-xs font-black uppercase text-amber-900 tracking-wider truncate">
+                    Confirm: Create New AMP Folder
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateNewConfirm(false)}
+                  title="Cancel and go back"
+                  className="text-amber-700/70 hover:text-amber-900 transition cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-4 space-y-3 overflow-y-auto text-xs text-slate-700 leading-relaxed">
+                <div className="space-y-1">
+                  <div className="font-bold uppercase tracking-wider text-slate-500">
+                    Target Location
+                  </div>
+                  <div className="px-2.5 py-2 rounded bg-slate-100 border border-slate-200 font-mono text-slate-900 break-all">
+                    {missingCheckData.targetFolderDesc}
+                  </div>
+                </div>
+
+                {(missingCheckData.hasExistingNonEmptyContent ||
+                  (missingCheckData.existingItems && missingCheckData.existingItems.length > 0)) ? (
+                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-bold text-red-800">
+                      <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                      <span>Caution: Existing files or folders detected here</span>
+                    </div>
+                    <p>
+                      This location already contains other files or partial AMP folders. If you pointed to the wrong folder, or if a cloud drive is still syncing, seeding blank files here can leave AMP reading an empty schedule or mix AMP folders into an unrelated directory.
+                    </p>
+                    <p className="font-semibold">
+                      Existing files will not be overwritten or deleted, but you should go back and double-check the path if you expected existing station data here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-bold text-amber-800">
+                      <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
+                      <span>Verify this path before creating</span>
+                    </div>
+                    <p>
+                      {missingCheckData.rootExists === false
+                        ? "This folder does not exist yet on disk. If this path belongs to a cloud drive (Google Drive, OneDrive, Dropbox) or external drive that is disconnected or paused, creating a folder here can cause sync conflicts when the drive reconnects."
+                        : "Only proceed if you intentionally want to initialize a new empty AMP station layout at this location."}
+                    </p>
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <div className="font-bold text-slate-800">
+                    Missing items to create (existing files are never overwritten):
+                  </div>
+                  <ul className="list-disc pl-4 space-y-1 text-slate-700">
+                    <li>
+                      <span className="font-mono">settings/</span>,{" "}
+                      <span className="font-mono">settings/backups/</span>, blank{" "}
+                      <span className="font-mono">announcements.json</span> &amp;{" "}
+                      <span className="font-mono">shows.json</span>
+                    </li>
+                    <li>
+                      <span className="font-mono">logs/</span>,{" "}
+                      <span className="font-mono">logs/loghistory/</span>, blank{" "}
+                      <span className="font-mono">logs.json</span>
+                    </li>
+                    <li>
+                      <span className="font-mono">media_announcements/</span> (including{" "}
+                      <span className="font-mono">archived/</span> and{" "}
+                      <span className="font-mono">deleted_in_AMP_OK_to_purge/</span>)
+                    </li>
+                    <li>
+                      <span className="font-mono">media_evergreens/</span> and{" "}
+                      <span className="font-mono">media_shows/</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCreateNewConfirm(false);
+                      setShowMissingModal(false);
+                    }}
+                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase rounded shadow transition cursor-pointer"
+                  >
+                    Go Back (Edit Folders)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowCreateNewConfirm(false)}
+                    className="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold uppercase rounded border border-slate-300 transition cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  disabled={isSavingAndVerifying}
+                  onClick={() => {
+                    setShowCreateNewConfirm(false);
+                    setShowMissingModal(false);
+                    onSaveLocations(undefined, { createMissing: true });
+                  }}
+                  title="Yes, Create New AMP Folder"
+                  className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-black uppercase rounded shadow transition cursor-pointer whitespace-nowrap"
+                >
+                  {isNarrow ? "Yes, Create" : "Yes, Create Folder"}
                 </button>
               </div>
             </motion.div>

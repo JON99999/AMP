@@ -2,6 +2,8 @@
 
 **AMP (Announcement Media Player)** is a cross-platform desktop scheduling, playback, live-read, and logging utility designed to coordinate announcements and interstitials for radio stations, community broadcasters, podcast networks, and studio production workflows.
 
+**Download AMP:** [https://get-amp.pages.dev/](https://get-amp.pages.dev/)
+
 ---
 
 ## Overview & Key Features
@@ -30,7 +32,7 @@ All three editions share one station data folder and can run simultaneously on t
 ### Admin-to-Show Off-Air Messages (`Msgs`) & Version Notices
 - **Off-Air Studio Messaging**: Send station-wide launch notices (`AMP Launch`) or targeted show messages (`All Shows` or selected shows) clearly marked **`DO NOT READ ON AIR`** so hosts never confuse internal notes with on-air copy.
 - **Standalone Notice Pop-Outs & Read Tracking**: Opens notices cleanly in a dedicated native pop-out window (including on narrow `AMP Live` screens), tracks `Read (x/N)` acknowledgements per show, supports `"Only show once"` auto-archiving when all targeted shows have read, and prevents newly added shows from inheriting old open-ended messages.
-- **Built-In Version Alerts**: Automatically alerts older workstations when a station folder has been updated by a newer version of AMP.
+- **Built-In Version Alerts & On-Demand Update Check**: Automatically alerts older workstations when a station folder has been updated by a newer version of AMP, and provides an on-demand **`Help -> Check for Updates...`** menu option (never background polling during broadcasts).
 
 ### File Manager (`Files`) & Folder Verification (`Check Folders`)
 - **File Manager**: View every audio and script asset in `media_announcements`, inspect how many announcements reference each file, preview/edit files inline, and `Archive` or `Delete` unused files with instant undo support.
@@ -50,7 +52,7 @@ All three editions share one station data folder and can run simultaneously on t
 
 ## First-Time Configuration & Folder Setup
 
-When launching AMP for the first time, select a **Main AMP Station Folder** in the **Folders** window. AMP automatically initializes and manages 5 organized subfolders inside it:
+When launching AMP for the first time, select a **Main AMP Station Folder** in the **Folders** window. In **`AMP Admin`**, selecting a brand-new or empty path also offers **`Create New AMP Folder`** (with safety confirmation) to initialize blank data files and AMP's 5 organized subfolders without overwriting existing files:
 
 1. **`settings` (Read & Write)**: Show schedules (`shows.json`), announcements (`announcements.json`), station settings, and rolling automated backups (`settings/backups/`).
 2. **`logs` (Read & Write)**: Playout history and audit trails (`logs.json`).

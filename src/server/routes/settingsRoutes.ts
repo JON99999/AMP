@@ -670,23 +670,42 @@ export function registerSettingsRoutes(app: express.Express): void {
       // --- STRATEGY 1: Unified AMP Station Location ---
       const ampRoot = settings.localPathAmp || '';
       if (ampRoot) {
+        const createMissing = req.body?.createMissing === true || req.path === '/api/create-local-paths';
         if (!fs.existsSync(ampRoot)) {
-          return res.json({
-            ready: false,
-            status: 'INACCESSIBLE',
-            message: `AMP Station Location folder could not be accessed at: ${ampRoot}`,
-            missingFolders: {
-              amp: true
+          if (createMissing) {
+            try {
+              fs.mkdirSync(ampRoot, { recursive: true });
+            } catch (err: any) {
+              console.error(`Error creating AMP root directory ${ampRoot}:`, err);
+              return res.json({
+                ready: false,
+                status: 'INACCESSIBLE',
+                message: `Could not create AMP Station Location folder at: ${ampRoot} (${err?.message || 'permission denied'})`,
+                missingFolders: {
+                  amp: true
+                }
+              });
             }
-          });
+          } else {
+            return res.json({
+              ready: false,
+              status: 'INACCESSIBLE',
+              message: `AMP Station Location folder could not be accessed at: ${ampRoot}`,
+              missingFolders: {
+                amp: true
+              }
+            });
+          }
         }
 
-        // Standard 5-folder subdirectories
+        // Standard 5-folder subdirectories (+ File Manager archive/delete buckets)
         const logsDir = getAmpLogsDir(settings) || path.join(ampRoot, 'logs');
         const logHistoryDir = getAmpLogHistoryDir(settings) || path.join(logsDir, 'loghistory');
         const settingsDir = getAmpSettingsDir(settings) || path.join(ampRoot, 'settings');
         const settingsBackupsDir = path.join(settingsDir, 'backups');
         const mediaAnnounceDir = getAmpMediaAnnouncementsDir(settings) || path.join(ampRoot, 'media_announcements');
+        const mediaAnnounceArchivedDir = path.join(mediaAnnounceDir, 'archived');
+        const mediaAnnounceDeletedDir = path.join(mediaAnnounceDir, 'deleted_in_AMP_OK_to_purge');
         const mediaEvergreensDir = getAmpMediaEvergreensDir(settings) || path.join(ampRoot, 'media_evergreens');
         const mediaShowsDir = getAmpMediaShowsDir(settings) || path.join(ampRoot, 'media_shows');
 
@@ -696,11 +715,11 @@ export function registerSettingsRoutes(app: express.Express): void {
           settingsDir,
           settingsBackupsDir,
           mediaAnnounceDir,
+          mediaAnnounceArchivedDir,
+          mediaAnnounceDeletedDir,
           mediaEvergreensDir,
           mediaShowsDir
         ];
-
-        const createMissing = req.body?.createMissing === true || req.path === '/api/create-local-paths';
 
         if (createMissing) {
           // Auto-create missing subdirectories only when explicitly requested
@@ -842,6 +861,17 @@ export function registerSettingsRoutes(app: express.Express): void {
             atomicWriteFileSync(logsFile, JSON.stringify({ LogsBackupCounter: 0, data: [] }, null, 2));
           }
         }
+
+        if (mediaAnnounceDir && fs.existsSync(mediaAnnounceDir)) {
+          const archivedDir = path.join(mediaAnnounceDir, 'archived');
+          const deletedDir = path.join(mediaAnnounceDir, 'deleted_in_AMP_OK_to_purge');
+          if (!fs.existsSync(archivedDir)) {
+            try { fs.mkdirSync(archivedDir, { recursive: true }); } catch (e) {}
+          }
+          if (!fs.existsSync(deletedDir)) {
+            try { fs.mkdirSync(deletedDir, { recursive: true }); } catch (e) {}
+          }
+        }
       }
 
       return res.json({
@@ -869,6 +899,7 @@ export function registerSettingsRoutes(app: express.Express): void {
       }
 
       const missingItems: string[] = [];
+      const existingItems: string[] = [];
       const ampRoot = settings.localPathAmp || '';
       const targetFolderDesc = ampRoot || 'configured folder locations';
 
@@ -878,21 +909,33 @@ export function registerSettingsRoutes(app: express.Express): void {
       const mediaEvergreensDir = settings.localPathMediaEvergreens || (ampRoot ? path.join(ampRoot, 'media_evergreens') : '');
       const mediaShowsDir = settings.localPathMediaShows || (ampRoot ? path.join(ampRoot, 'media_shows') : '');
 
-      if (ampRoot && !fs.existsSync(ampRoot)) {
+      const rootExists = ampRoot ? fs.existsSync(ampRoot) : false;
+      let hasExistingNonEmptyContent = false;
+      if (ampRoot && !rootExists) {
         missingItems.push('AMP folder');
+      } else if (ampRoot && rootExists) {
+        try {
+          const entries = fs.readdirSync(ampRoot).filter((name) => !name.startsWith('.'));
+          hasExistingNonEmptyContent = entries.length > 0;
+        } catch (_) {}
       }
 
       if (settingsDir) {
         if (!fs.existsSync(settingsDir)) {
           missingItems.push('settings folder');
         } else {
+          existingItems.push('settings folder');
           const announcementsFile = settings.paths?.announcementsFile || path.join(settingsDir, 'announcements.json');
           if (!fs.existsSync(announcementsFile)) {
             missingItems.push('announcements.json');
+          } else {
+            existingItems.push('announcements.json');
           }
           const showsFile = settings.paths?.showsFile || path.join(settingsDir, 'shows.json');
           if (!fs.existsSync(showsFile)) {
             missingItems.push('shows.json');
+          } else {
+            existingItems.push('shows.json');
           }
         }
       }
@@ -901,26 +944,44 @@ export function registerSettingsRoutes(app: express.Express): void {
         if (!fs.existsSync(logsDir)) {
           missingItems.push('logs folder');
         } else {
+          existingItems.push('logs folder');
           const logsFile = settings.paths?.logsFile || path.join(logsDir, 'logs.json');
           if (!fs.existsSync(logsFile)) {
             missingItems.push('logs.json');
+          } else {
+            existingItems.push('logs.json');
           }
         }
       }
 
-      if (mediaAnnounceDir && !fs.existsSync(mediaAnnounceDir)) {
-        missingItems.push('media_announcements folder');
+      if (mediaAnnounceDir) {
+        if (!fs.existsSync(mediaAnnounceDir)) {
+          missingItems.push('media_announcements folder');
+        } else {
+          existingItems.push('media_announcements folder');
+        }
       }
-      if (mediaEvergreensDir && !fs.existsSync(mediaEvergreensDir)) {
-        missingItems.push('media_evergreens folder');
+      if (mediaEvergreensDir) {
+        if (!fs.existsSync(mediaEvergreensDir)) {
+          missingItems.push('media_evergreens folder');
+        } else {
+          existingItems.push('media_evergreens folder');
+        }
       }
-      if (mediaShowsDir && !fs.existsSync(mediaShowsDir)) {
-        missingItems.push('media_shows folder');
+      if (mediaShowsDir) {
+        if (!fs.existsSync(mediaShowsDir)) {
+          missingItems.push('media_shows folder');
+        } else {
+          existingItems.push('media_shows folder');
+        }
       }
 
       return res.json({
         hasMissing: missingItems.length > 0,
         missingItems,
+        existingItems,
+        rootExists: ampRoot ? rootExists : existingItems.length > 0,
+        hasExistingNonEmptyContent,
         targetFolderDesc
       });
     } catch (err: any) {

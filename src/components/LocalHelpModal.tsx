@@ -536,7 +536,7 @@ export default function LocalHelpModal({
                   </span>
                 </div>
                 <a
-                  href="https://www.microsoft.com/microsoft-356/onedrive/download"
+                  href="https://www.microsoft.com/en-us/microsoft-365/onedrive/download"
                   target="_blank"
                   rel="noreferrer referrer"
                   className="mt-auto px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded text-sm font-black uppercase tracking-wider flex items-center justify-center gap-1 cursor-pointer transition-all"

@@ -4,9 +4,136 @@ const fs = require('fs');
 const os = require('os');
 const net = require('net');
 const http = require('http');
+const https = require('https');
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const AMP_GITHUB_REPO_URL = 'https://github.com/JON99999/AMP';
+const AMP_DOWNLOADS_URL = 'https://get-amp.pages.dev/';
+const AMP_LATEST_RELEASE_API = 'https://api.github.com/repos/JON99999/AMP/releases/latest';
+
+function parseSemverTag(raw) {
+  const clean = String(raw || '').trim().replace(/^v/i, '');
+  const m = clean.match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);
+  if (!m) return null;
+  return {
+    major: Number(m[1]),
+    minor: Number(m[2]),
+    patch: Number(m[3]),
+    pre: m[4] ? m[4].split('.') : [],
+  };
+}
+
+function compareSemverTags(aRaw, bRaw) {
+  const a = parseSemverTag(aRaw);
+  const b = parseSemverTag(bRaw);
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  for (const k of ['major', 'minor', 'patch']) {
+    if (a[k] !== b[k]) return a[k] > b[k] ? 1 : -1;
+  }
+  if (a.pre.length === 0 && b.pre.length === 0) return 0;
+  if (a.pre.length === 0) return 1;
+  if (b.pre.length === 0) return -1;
+  const len = Math.max(a.pre.length, b.pre.length);
+  for (let i = 0; i < len; i++) {
+    const x = a.pre[i];
+    const y = b.pre[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (x === y) continue;
+    const nx = /^\d+$/.test(x);
+    const ny = /^\d+$/.test(y);
+    if (nx && ny) return Number(x) > Number(y) ? 1 : -1;
+    if (nx && !ny) return -1;
+    if (!nx && ny) return 1;
+    return x > y ? 1 : -1;
+  }
+  return 0;
+}
+
+function fetchLatestGithubRelease(timeoutMs = 6000) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      AMP_LATEST_RELEASE_API,
+      {
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'User-Agent': `AMP-Desktop/${APP_VERSION}`,
+        },
+        timeout: timeoutMs,
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => {
+          if (res.statusCode !== 200) {
+            reject(new Error(`HTTP ${res.statusCode}`));
+            return;
+          }
+          try {
+            resolve(JSON.parse(body));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy(new Error('Request timed out'));
+    });
+    req.on('error', reject);
+  });
+}
+
+let isCheckingForUpdates = false;
+async function checkForUpdatesOnDemand() {
+  if (isCheckingForUpdates) return;
+  isCheckingForUpdates = true;
+  const targetWin = mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined;
+  try {
+    const release = await fetchLatestGithubRelease(6000);
+    const latestTag = String(release?.tag_name || '').trim();
+    const cmp = compareSemverTags(latestTag, APP_VERSION);
+    if (latestTag && cmp > 0) {
+      const result = await dialog.showMessageBox(targetWin, {
+        type: 'info',
+        title: 'Update Available — AMP',
+        message: `AMP ${latestTag} is available`,
+        detail: `You are currently running AMP v${APP_VERSION}.\n\nDownload the latest version at:\n${AMP_DOWNLOADS_URL}`,
+        buttons: ['Open Downloads Page', 'Later'],
+        defaultId: 0,
+        cancelId: 1,
+      });
+      if (result.response === 0) {
+        shell.openExternal(AMP_DOWNLOADS_URL);
+      }
+    } else {
+      await dialog.showMessageBox(targetWin, {
+        type: 'info',
+        title: 'Check for Updates — AMP',
+        message: 'AMP is up to date',
+        detail: `Current version: v${APP_VERSION}\nLatest published release: ${latestTag || 'Unknown'}\n\nDownloads: ${AMP_DOWNLOADS_URL}`,
+        buttons: ['OK'],
+      });
+    }
+  } catch (err) {
+    const result = await dialog.showMessageBox(targetWin, {
+      type: 'info',
+      title: 'Check for Updates — AMP',
+      message: 'Could not check for updates right now',
+      detail: `Current version: v${APP_VERSION}\n\nAMP could not reach GitHub Releases (offline or rate-limited). You can check manually at:\n${AMP_DOWNLOADS_URL}`,
+      buttons: ['Open Downloads Page', 'Close'],
+      defaultId: 1,
+      cancelId: 1,
+    });
+    if (result.response === 0) {
+      shell.openExternal(AMP_DOWNLOADS_URL);
+    }
+  } finally {
+    isCheckingForUpdates = false;
+  }
+}
 
 // ==========================================================================================
 // INTEL MAC PERFORMANCE OPTIMIZATIONS (1-3) FOR MOUSE-MOVEMENT CPU LAG
@@ -894,6 +1021,11 @@ For full component listings and complete license texts, see OPEN_SOURCE_LICENSES
         enabled: !menuLocked,
         click: () => sendNavigate('help')
       },
+      {
+        label: 'Check for Updates...',
+        enabled: !menuLocked,
+        click: () => checkForUpdatesOnDemand()
+      },
       ...(!isMac ? [
         {
           label: 'Open Source Licenses',
@@ -915,7 +1047,7 @@ For full component listings and complete license texts, see OPEN_SOURCE_LICENSES
               type: 'info',
               title: 'About AMP',
               message: 'AMP - Announcement Media Player',
-              detail: 'Version 1.0.0\nAMP = Announcement Media Player\nCross-platform Desktop MP3 Scheduler optimized for MacOS and Windows.'
+              detail: 'Version 1.0.1\nAMP = Announcement Media Player\nCross-platform Desktop MP3 Scheduler optimized for MacOS and Windows.'
             });
           }
         }
