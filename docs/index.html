@@ -4,8 +4,1193 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AMP — Announcement Media Player</title>
+    <meta
+      name="description"
+      content="Cross-platform desktop scheduling, playback, live-read, and logging utility for radio stations, community broadcasters, and studios."
+    />
+    <meta property="og:title" content="AMP — Announcement Media Player" />
+    <meta
+      property="og:description"
+      content="Free, open-source desktop software for scheduling, playing, reading, and logging broadcast announcements on macOS and Windows."
+    />
+    <link rel="icon" type="image/png" href="./assets/amp-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-subtle: #f1f5f9;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-faint: #64748b;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --accent: #1d4ed8;
+        --accent-hover: #1e40af;
+        --accent-text: #ffffff;
+        --accent-soft: #eff6ff;
+        --focus: #2563eb;
+        --radius: 10px;
+        --radius-sm: 6px;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --surface: #111827;
+          --surface-subtle: #162033;
+          --text: #f1f5f9;
+          --text-muted: #cbd5e1;
+          --text-faint: #94a3b8;
+          --border: #1e293b;
+          --border-strong: #334155;
+          --accent: #3b82f6;
+          --accent-hover: #2563eb;
+          --accent-text: #ffffff;
+          --accent-soft: #172554;
+          --focus: #60a5fa;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          letter-spacing: 0.008em;
+        }
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top Bar — strict 3-zone single row */
+      .topbar {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        min-height: 64px;
+      }
+
+      .brand {
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand:hover {
+        text-decoration: none;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        overflow-x: auto;
+      }
+
+      .nav a {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav a:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--accent-text);
+        background: var(--accent);
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        text-decoration: none;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0 40px;
+      }
+
+      .hero-grid {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+      }
+
+      .app-icon-frame {
+        width: 96px;
+        height: 96px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .app-icon-frame img {
+        width: 84px;
+        height: 84px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .hero-body {
+        max-width: 720px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+        color: var(--text-faint);
+        margin-bottom: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        margin: 0;
+        font-size: 1.0625rem;
+        color: var(--text-muted);
+        max-width: 66ch;
+      }
+
+      /* Sections */
+      section {
+        padding: 36px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px 24px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .section-sub {
+        margin: 6px 0 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+        max-width: 68ch;
+      }
+
+      .meta-line {
+        font-size: 0.875rem;
+        color: var(--text-faint);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Download Edition Cards */
+      .editions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .edition-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .edition-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .edition-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .edition-icon img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .edition-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .edition-role {
+        margin: 2px 0 0;
+        font-size: 0.8125rem;
+        color: var(--text-faint);
+      }
+
+      .edition-desc {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        flex-grow: 1;
+      }
+
+      .download-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .dl-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 42px;
+        padding: 9px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .dl-btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        text-decoration: none;
+      }
+
+      .dl-btn-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dl-btn-meta {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--text-faint);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .dl-missing {
+        font-size: 0.8125rem;
+        color: var(--text-faint);
+        padding: 8px 0;
+      }
+
+      .status-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      /* Requirements Grid */
+      .req-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .req-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .req-card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .req-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .req-list li + li {
+        margin-top: 6px;
+      }
+
+      .req-note {
+        margin: 12px 0 0;
+        font-size: 0.8125rem;
+        color: var(--text-faint);
+      }
+
+      /* Beta Accordion & Older Versions */
+      .collapsible {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      .collapsible summary {
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .collapsible summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .summary-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--text-faint);
+      }
+
+      .chevron {
+        display: inline-block;
+        transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .collapsible[open] .chevron {
+        transform: rotate(180deg);
+      }
+
+      .collapsible-body {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+
+      .older-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 20px;
+        margin-bottom: 18px;
+      }
+
+      .older-controls label {
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      .version-select {
+        min-height: 42px;
+        min-width: 260px;
+        max-width: 100%;
+        padding: 8px 12px;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .older-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        font-size: 0.875rem;
+      }
+
+      /* Support / Open Source Notice */
+      .support-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+
+      .support-panel p {
+        margin: 0;
+        color: var(--text-muted);
+        max-width: 72ch;
+      }
+
+      .support-panel p + p {
+        margin-top: 12px;
+      }
+
+      .support-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+        margin-top: 18px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 44px;
+        font-size: 0.875rem;
+        color: var(--text-faint);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 900px) {
+        .editions-grid,
+        .req-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 0 16px;
+        }
+
+        .topbar-inner {
+          gap: 16px;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero {
+          padding: 36px 0 28px;
+        }
+
+        .hero-grid {
+          flex-direction: column;
+          gap: 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>AMP</h1>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top">AMP</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#downloads">Downloads</a>
+          <a href="#requirements">Requirements</a>
+          <a href="#versions">Beta &amp; Older</a>
+          <a href="#support">Open Source</a>
+          <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <a class="btn-primary" href="#downloads">Get AMP</a>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="app-icon-frame">
+            <img
+              src="./assets/amp-icon.png"
+              alt="AMP — Announcement Media Player application icon"
+              width="84"
+              height="84"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="hero-body">
+            <div class="hero-meta" id="hero-meta">
+              <span>Announcement Media Player</span>
+              <span aria-hidden="true">·</span>
+              <span class="mono" id="hero-version">Loading latest release...</span>
+              <span aria-hidden="true">·</span>
+              <span>macOS &amp; Windows</span>
+              <span aria-hidden="true">·</span>
+              <span>GPLv3 Open Source</span>
+            </div>
+            <h1>AMP — Announcement Media Player</h1>
+            <p class="hero-lead">
+              A standalone desktop utility for radio stations, community broadcasters, and studios to schedule, play, read, and log announcements, underwriting spots, PSAs, and drops — offline-first and synced across workstations through a shared station folder.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section id="downloads" aria-labelledby="downloads-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="downloads-heading">Download Latest Release</h2>
+            <p class="section-sub">
+              Choose the edition that matches your workstation. All three apps share the same station folder and can run side-by-side on the same machine.
+            </p>
+          </div>
+          <div class="meta-line" id="latest-release-meta">Checking GitHub Releases...</div>
+        </div>
+
+        <div id="latest-downloads-container">
+          <div class="status-box">Loading download links from GitHub Releases...</div>
+        </div>
+      </section>
+
+      <section id="requirements" aria-labelledby="requirements-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="requirements-heading">System Requirements</h2>
+            <p class="section-sub">
+              Native desktop packages with no external database, browser setup, or monthly service required.
+            </p>
+          </div>
+        </div>
+
+        <div class="req-grid">
+          <div class="req-card">
+            <h3>macOS</h3>
+            <ul class="req-list">
+              <li>Universal app (.dmg) running natively on both <strong>Apple Silicon (arm64, M1–M4)</strong> and <strong>Intel (x64)</strong> Macs.</li>
+              <li>macOS 11 (Big Sur) or newer recommended.</li>
+            </ul>
+            <p class="req-note">
+              First launch: Right-click (or Control-click) the app in Applications and select Open, or allow it under System Settings → Privacy &amp; Security.
+            </p>
+          </div>
+
+          <div class="req-card">
+            <h3>Windows</h3>
+            <ul class="req-list">
+              <li><strong>Windows 10 or Windows 11 (64-bit / x64)</strong>.</li>
+              <li>Available as a standard <strong>Installer (.exe)</strong> or zero-install <strong>Portable (.zip)</strong> package.</li>
+            </ul>
+            <p class="req-note">
+              First launch: If Windows SmartScreen prompts on an unsigned open-source build, click More info → Run anyway.
+            </p>
+          </div>
+
+          <div class="req-card">
+            <h3>Station Folder &amp; Sync</h3>
+            <ul class="req-list">
+              <li>Stores schedules, audio, scripts, and logs in plain files inside a single station folder.</li>
+              <li>Works fully offline or synchronized across studio PCs via Google Drive, Dropbox, OneDrive, or LAN shares.</li>
+            </ul>
+            <p class="req-note">
+              See the <a href="https://github.com/JON99999/AMP#readme" rel="noopener noreferrer">User Guide in README</a> for full setup and macOS <code>.noindex</code> tips.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="versions" aria-labelledby="versions-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="versions-heading">Beta &amp; Older Versions</h2>
+            <p class="section-sub">
+              Upcoming test builds and prior stable releases are fetched automatically from GitHub.
+            </p>
+          </div>
+          <a href="https://github.com/JON99999/AMP/releases" rel="noopener noreferrer">
+            View all releases on GitHub →
+          </a>
+        </div>
+
+        <details class="collapsible" id="beta-details">
+          <summary>
+            <span>Beta &amp; Prerelease Versions</span>
+            <span class="summary-right">
+              <span class="mono" id="beta-summary-status">Checking...</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </span>
+          </summary>
+          <div class="collapsible-body" id="beta-container">
+            <p class="section-sub" style="margin-top: 0;">Checking for active beta releases...</p>
+          </div>
+        </details>
+
+        <div style="margin-top: 24px;">
+          <div class="older-controls">
+            <label for="older-version-select">Older Stable Versions</label>
+            <select id="older-version-select" class="version-select" disabled>
+              <option value="">Loading release history...</option>
+            </select>
+            <div class="older-actions">
+              <a
+                id="older-release-page-link"
+                href="https://github.com/JON99999/AMP/releases"
+                rel="noopener noreferrer"
+              >
+                Open GitHub Releases archive
+              </a>
+            </div>
+          </div>
+          <div id="older-downloads-container"></div>
+        </div>
+      </section>
+
+      <section id="support" aria-labelledby="support-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="support-heading">Open Source, Licensing &amp; Community Support</h2>
+          </div>
+        </div>
+
+        <div class="support-panel">
+          <p>
+            This app is open source and free of charge. If you want to use it for commercial use, please
+            <a href="https://github.com/JON99999/AMP/issues" rel="noopener noreferrer">contact the author first</a>.
+          </p>
+          <p>
+            If you are using it for non-profit, educational, or personal use, and you had a budget for a product like this, please consider donating to
+            <a href="https://crstl.fm" rel="noopener noreferrer">crstl.fm</a>
+            (<a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">donate here</a>)
+            or your local community radio station, or giving back to the artists in your community. <strong>#WeBuyMerch</strong>
+          </p>
+          <div class="support-links">
+            <a href="https://crstl.fm" rel="noopener noreferrer">Visit crstl.fm</a>
+            <a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">Donate to CRSTL</a>
+            <a href="https://github.com/JON99999/AMP/issues" rel="noopener noreferrer">Contact / Report an Issue</a>
+            <a href="https://github.com/JON99999/AMP/blob/main/LICENSE" rel="noopener noreferrer">GNU GPLv3 License</a>
+            <a href="https://github.com/JON99999/AMP/blob/main/OPEN_SOURCE_LICENSES.md" rel="noopener noreferrer">Open-Source Libraries</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>AMP — Announcement Media Player · Free &amp; Open Source (GPLv3)</span>
+        <div class="footer-links">
+          <a href="https://github.com/JON99999/AMP#readme" rel="noopener noreferrer">User Guide</a>
+          <a href="https://github.com/JON99999/AMP/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
+          <a href="https://github.com/JON99999/AMP/releases" rel="noopener noreferrer">All Releases</a>
+          <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">Source Code</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const REPO = "JON99999/AMP";
+        const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
+        const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+        const LATEST_PAGE = `https://github.com/${REPO}/releases/latest`;
+
+        const EDITIONS = [
+          {
+            key: "Admin",
+            title: "AMP Admin",
+            role: "Station Management & Scheduling",
+            icon: "./assets/amp-admin.png",
+            description:
+              "Full-width console for managing show schedules, time-gated and rotating announcements, live-read scripts, host messages, files, and compliance logs."
+          },
+          {
+            key: "Studio",
+            title: "AMP Studio",
+            role: "Prerecord & Show Export",
+            icon: "./assets/amp-studio.png",
+            description:
+              "Host workstation edition for pre-recording upcoming shows, exporting sequenced announcement folders and playlists, and assembling evergreen broadcasts."
+          },
+          {
+            key: "Live",
+            title: "AMP Live",
+            role: "On-Air Studio Console",
+            icon: "./assets/amp-live.png",
+            description:
+              "Compact 250px-wide live broadcast console keeping scheduled audio, live-read pop-outs, and station notices synchronized to real-world air time."
+          }
+        ];
+
+        const CHANNEL_RANK = { test: 1, alpha: 2, beta: 3, rc: 4 };
+
+        function parseSemver(tag) {
+          const clean = String(tag || "").trim().replace(/^v/i, "");
+          const match = clean.match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);
+          if (!match) return null;
+          return {
+            major: Number(match[1]),
+            minor: Number(match[2]),
+            patch: Number(match[3]),
+            pre: match[4] ? match[4].split(".") : []
+          };
+        }
+
+        function compareSemver(aTag, bTag) {
+          const a = parseSemver(aTag);
+          const b = parseSemver(bTag);
+          if (!a && !b) return 0;
+          if (!a) return -1;
+          if (!b) return 1;
+
+          for (const part of ["major", "minor", "patch"]) {
+            if (a[part] !== b[part]) return a[part] > b[part] ? 1 : -1;
+          }
+          if (a.pre.length === 0 && b.pre.length === 0) return 0;
+          if (a.pre.length === 0) return 1;
+          if (b.pre.length === 0) return -1;
+
+          const len = Math.max(a.pre.length, b.pre.length);
+          for (let i = 0; i < len; i++) {
+            const idA = a.pre[i];
+            const idB = b.pre[i];
+            if (idA === undefined) return -1;
+            if (idB === undefined) return 1;
+            if (idA === idB) continue;
+
+            const numA = /^\d+$/.test(idA);
+            const numB = /^\d+$/.test(idB);
+            if (numA && numB) return Number(idA) > Number(idB) ? 1 : -1;
+            if (numA && !numB) return -1;
+            if (!numA && numB) return 1;
+
+            const rankA = CHANNEL_RANK[idA.toLowerCase()];
+            const rankB = CHANNEL_RANK[idB.toLowerCase()];
+            if (rankA !== undefined && rankB !== undefined && rankA !== rankB) {
+              return rankA > rankB ? 1 : -1;
+            }
+            return idA > idB ? 1 : -1;
+          }
+          return 0;
+        }
+
+        function formatBytes(bytes) {
+          if (!Number.isFinite(bytes) || bytes <= 0) return "";
+          const mb = bytes / (1024 * 1024);
+          return `${mb.toFixed(1)} MB`;
+        }
+
+        function formatDate(iso) {
+          if (!iso) return "";
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return "";
+          return d.toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+          });
+        }
+
+        function findEditionAssets(release, editionKey) {
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const editionRegex = new RegExp(`^AMP[.\\s_-]?${editionKey}[-._]`, "i");
+          const matching = assets.filter((a) => editionRegex.test(a.name || ""));
+
+          const mac = matching.find((a) => /mac.*\.dmg$/i.test(a.name) || /\.dmg$/i.test(a.name));
+          const winInstaller = matching.find((a) => /windows.*installer.*\.exe$/i.test(a.name) || /\.exe$/i.test(a.name));
+          const winPortable = matching.find((a) => /windows.*portable.*\.zip$/i.test(a.name) || /\.zip$/i.test(a.name));
+
+          return [
+            { label: "macOS (Universal .dmg)", asset: mac },
+            { label: "Windows Installer (.exe)", asset: winInstaller },
+            { label: "Windows Portable (.zip)", asset: winPortable }
+          ];
+        }
+
+        function createEl(tag, attrs, text) {
+          const el = document.createElement(tag);
+          if (attrs) {
+            for (const [k, v] of Object.entries(attrs)) {
+              if (v !== undefined && v !== null) el.setAttribute(k, v);
+            }
+          }
+          if (text !== undefined) el.textContent = text;
+          return el;
+        }
+
+        function renderReleaseGrid(release, compact) {
+          const grid = createEl("div", { class: "editions-grid" });
+
+          for (const ed of EDITIONS) {
+            const card = createEl("article", { class: "edition-card" });
+
+            const header = createEl("div", { class: "edition-header" });
+            const iconBox = createEl("div", { class: "edition-icon" });
+            const img = createEl("img", {
+              src: ed.icon,
+              alt: `${ed.title} icon`,
+              width: "38",
+              height: "38",
+              referrerpolicy: "no-referrer"
+            });
+            img.addEventListener("error", () => {
+              img.style.display = "none";
+            });
+            iconBox.appendChild(img);
+
+            const titleWrap = createEl("div");
+            titleWrap.appendChild(createEl("h3", { class: "edition-title" }, ed.title));
+            titleWrap.appendChild(createEl("p", { class: "edition-role" }, ed.role));
+
+            header.appendChild(iconBox);
+            header.appendChild(titleWrap);
+            card.appendChild(header);
+
+            if (!compact) {
+              card.appendChild(createEl("p", { class: "edition-desc" }, ed.description));
+            }
+
+            const list = createEl("div", { class: "download-list" });
+            const items = findEditionAssets(release, ed.key);
+            let foundAny = false;
+
+            for (const item of items) {
+              if (!item.asset) continue;
+              foundAny = true;
+              const link = createEl("a", {
+                class: "dl-btn",
+                href: item.asset.browser_download_url,
+                rel: "noopener noreferrer"
+              });
+              link.appendChild(createEl("span", { class: "dl-btn-label" }, item.label));
+              const size = formatBytes(item.asset.size);
+              if (size) {
+                link.appendChild(createEl("span", { class: "dl-btn-meta" }, size));
+              }
+              list.appendChild(link);
+            }
+
+            if (!foundAny) {
+              const fallback = createEl(
+                "a",
+                { class: "dl-btn", href: release.html_url || RELEASES_PAGE, rel: "noopener noreferrer" },
+                undefined
+              );
+              fallback.appendChild(createEl("span", { class: "dl-btn-label" }, "View files on GitHub"));
+              list.appendChild(fallback);
+            }
+
+            card.appendChild(list);
+            grid.appendChild(card);
+          }
+
+          return grid;
+        }
+
+        function renderFallback(message) {
+          const heroVersion = document.getElementById("hero-version");
+          const latestMeta = document.getElementById("latest-release-meta");
+          const latestContainer = document.getElementById("latest-downloads-container");
+          const betaStatus = document.getElementById("beta-summary-status");
+          const betaContainer = document.getElementById("beta-container");
+          const select = document.getElementById("older-version-select");
+
+          heroVersion.textContent = "Latest on GitHub";
+          latestMeta.textContent = message;
+
+          latestContainer.innerHTML = "";
+          const box = createEl("div", { class: "status-box" });
+          box.appendChild(
+            createEl(
+              "p",
+              { style: "margin: 0 0 14px;" },
+              "Direct download metadata could not be loaded from the GitHub API right now. You can download all macOS and Windows packages directly from the GitHub Releases page."
+            )
+          );
+          box.appendChild(
+            createEl(
+              "a",
+              { class: "btn-primary", href: LATEST_PAGE, rel: "noopener noreferrer" },
+              "Open Latest Release on GitHub"
+            )
+          );
+          latestContainer.appendChild(box);
+
+          betaStatus.textContent = "Check GitHub Releases";
+          betaContainer.innerHTML = "";
+          const betaP = createEl("p", { style: "margin: 0; color: var(--text-muted);" });
+          betaP.appendChild(document.createTextNode("View any active beta or prerelease builds on the "));
+          betaP.appendChild(
+            createEl("a", { href: RELEASES_PAGE, rel: "noopener noreferrer" }, "GitHub Releases page")
+          );
+          betaP.appendChild(document.createTextNode("."));
+          betaContainer.appendChild(betaP);
+
+          select.innerHTML = "";
+          select.appendChild(createEl("option", { value: "" }, "Browse older versions on GitHub"));
+          select.disabled = true;
+        }
+
+        async function loadReleases() {
+          try {
+            const resp = await fetch(API_URL, {
+              headers: { Accept: "application/vnd.github+json" }
+            });
+            if (!resp.ok) {
+              renderFallback(`GitHub API returned ${resp.status}`);
+              return;
+            }
+
+            const all = (await resp.json()).filter((r) => r && !r.draft);
+            const stableReleases = all
+              .filter((r) => !r.prerelease)
+              .sort((a, b) => compareSemver(b.tag_name, a.tag_name));
+
+            const latestStable = stableReleases[0] || null;
+            const olderStable = stableReleases.slice(1);
+
+            const prereleases = all
+              .filter((r) => r.prerelease)
+              .filter((r) => !latestStable || compareSemver(r.tag_name, latestStable.tag_name) > 0)
+              .sort((a, b) => compareSemver(b.tag_name, a.tag_name));
+
+            // 1. Latest Stable
+            const heroVersion = document.getElementById("hero-version");
+            const latestMeta = document.getElementById("latest-release-meta");
+            const latestContainer = document.getElementById("latest-downloads-container");
+
+            if (latestStable) {
+              const dateStr = formatDate(latestStable.published_at);
+              heroVersion.textContent = latestStable.tag_name;
+              latestMeta.innerHTML = "";
+              const metaSpan = createEl("span", { class: "mono" }, latestStable.tag_name);
+              latestMeta.appendChild(metaSpan);
+              if (dateStr) {
+                latestMeta.appendChild(document.createTextNode(` · Released ${dateStr} · `));
+              } else {
+                latestMeta.appendChild(document.createTextNode(" · "));
+              }
+              latestMeta.appendChild(
+                createEl(
+                  "a",
+                  { href: latestStable.html_url || LATEST_PAGE, rel: "noopener noreferrer" },
+                  "Release notes"
+                )
+              );
+
+              latestContainer.innerHTML = "";
+              latestContainer.appendChild(renderReleaseGrid(latestStable, false));
+            } else {
+              renderFallback("No stable release published yet.");
+              return;
+            }
+
+            // 2. Beta / Prerelease (collapsed by default)
+            const betaStatus = document.getElementById("beta-summary-status");
+            const betaContainer = document.getElementById("beta-container");
+            betaContainer.innerHTML = "";
+
+            if (prereleases.length > 0) {
+              const newestBeta = prereleases[0];
+              betaStatus.textContent = `${newestBeta.tag_name} available`;
+
+              const betaInfo = createEl("p", { style: "margin: 0 0 16px; font-size: 0.9375rem; color: var(--text-muted);" });
+              const bDate = formatDate(newestBeta.published_at);
+              betaInfo.appendChild(
+                document.createTextNode(
+                  `Upcoming test build ${newestBeta.tag_name}${bDate ? ` (${bDate})` : ""}. Recommended for testing only — back up your station folder before upgrading. `
+                )
+              );
+              betaInfo.appendChild(
+                createEl("a", { href: newestBeta.html_url, rel: "noopener noreferrer" }, "View beta notes")
+              );
+              betaContainer.appendChild(betaInfo);
+              betaContainer.appendChild(renderReleaseGrid(newestBeta, true));
+            } else {
+              betaStatus.textContent = "None currently active";
+              const noneP = createEl(
+                "p",
+                { style: "margin: 0; font-size: 0.9375rem; color: var(--text-muted);" },
+                "No beta or prerelease version newer than the current stable release is active right now. When a beta for the next release is published, its download links will appear here automatically."
+              );
+              betaContainer.appendChild(noneP);
+            }
+
+            // 3. Older Versions Dropdown
+            const select = document.getElementById("older-version-select");
+            const olderContainer = document.getElementById("older-downloads-container");
+            const olderLink = document.getElementById("older-release-page-link");
+            select.innerHTML = "";
+
+            if (olderStable.length === 0) {
+              select.appendChild(
+                createEl(
+                  "option",
+                  { value: "" },
+                  `No older versions yet (${latestStable.tag_name} is the initial release)`
+                )
+              );
+              select.disabled = true;
+            } else {
+              select.appendChild(createEl("option", { value: "" }, "Select an older version..."));
+              for (const rel of olderStable) {
+                const d = formatDate(rel.published_at);
+                const label = d ? `${rel.tag_name} — ${d}` : rel.tag_name;
+                select.appendChild(createEl("option", { value: rel.tag_name }, label));
+              }
+              select.disabled = false;
+
+              select.addEventListener("change", () => {
+                olderContainer.innerHTML = "";
+                const chosen = olderStable.find((r) => r.tag_name === select.value);
+                if (!chosen) {
+                  olderLink.href = RELEASES_PAGE;
+                  olderLink.textContent = "Open GitHub Releases archive";
+                  return;
+                }
+                olderLink.href = chosen.html_url || RELEASES_PAGE;
+                olderLink.textContent = `Open ${chosen.tag_name} release page on GitHub`;
+                olderContainer.appendChild(renderReleaseGrid(chosen, true));
+              });
+            }
+          } catch (err) {
+            renderFallback("Offline or API unreachable");
+          }
+        }
+
+        loadReleases();
+      })();
+    </script>
   </body>
 </html>
