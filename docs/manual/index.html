@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMP User Manual &amp; Training</title>
+  <link rel="stylesheet" href="assets/manual.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span>AMP</span>
+      <span class="brand-badge">User Manual</span>
+    </a>
+    <div class="controls">
+      <label for="versionSelect" style="font-size:0.85rem;color:var(--muted);">Version:</label>
+      <select id="versionSelect" aria-label="Manual version"></select>
+      <a id="printLink" class="btn btn-primary" href="print.html?version=v1.0">Save / Print Full PDF</a>
+      <a class="btn" href="../index.html">Downloads</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Chapters</h2>
+      <ul id="tocList" class="toc-list"></ul>
+    </aside>
+    <main class="content">
+      <article id="docBody"><p>Loading manual...</p></article>
+      <nav id="chapterNav" class="chapter-nav"></nav>
+    </main>
+  </div>
+
+  <script>
+    let manifest = null;
+    let activeVersion = null;
+    let activeSlug = null;
+
+    function styleCallouts(container) {
+      container.querySelectorAll('blockquote').forEach(bq => {
+        const text = bq.textContent.trim().toUpperCase();
+        if (text.startsWith('TIP:')) bq.classList.add('callout-tip');
+        if (text.startsWith('WARNING:') || text.startsWith('IMPORTANT:')) bq.classList.add('callout-warn');
+      });
+    }
+
+    function getParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        version: params.get('version'),
+        chapter: params.get('chapter')
+      };
+    }
+
+    function updateUrl(versionId, slug) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('version', versionId);
+      url.searchParams.set('chapter', slug);
+      window.history.replaceState({}, '', url);
+    }
+
+    function renderToc() {
+      const toc = document.getElementById('tocList');
+      toc.innerHTML = '';
+      activeVersion.chapters.forEach((ch, idx) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-link' + (ch.slug === activeSlug ? ' active' : '');
+        a.href = `?version=${encodeURIComponent(activeVersion.id)}&chapter=${encodeURIComponent(ch.slug)}`;
+        a.textContent = `${idx + 1}. ${ch.title}`;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          loadChapter(ch.slug);
+        });
+        li.appendChild(a);
+        toc.appendChild(li);
+      });
+    }
+
+    function renderChapterNav() {
+      const nav = document.getElementById('chapterNav');
+      const idx = activeVersion.chapters.findIndex(c => c.slug === activeSlug);
+      const prev = idx > 0 ? activeVersion.chapters[idx - 1] : null;
+      const next = idx < activeVersion.chapters.length - 1 ? activeVersion.chapters[idx + 1] : null;
+      nav.innerHTML = '';
+
+      const left = document.createElement('div');
+      if (prev) {
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.href = `?version=${activeVersion.id}&chapter=${prev.slug}`;
+        a.textContent = `← ${prev.title}`;
+        a.onclick = (e) => { e.preventDefault(); loadChapter(prev.slug); };
+        left.appendChild(a);
+      }
+
+      const right = document.createElement('div');
+      if (next) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-primary';
+        a.href = `?version=${activeVersion.id}&chapter=${next.slug}`;
+        a.textContent = `${next.title} →`;
+        a.onclick = (e) => { e.preventDefault(); loadChapter(next.slug); };
+        right.appendChild(a);
+      }
+
+      nav.appendChild(left);
+      nav.appendChild(right);
+    }
+
+    async function loadChapter(slug) {
+      const ch = activeVersion.chapters.find(c => c.slug === slug) || activeVersion.chapters[0];
+      activeSlug = ch.slug;
+      updateUrl(activeVersion.id, activeSlug);
+      renderToc();
+      renderChapterNav();
+
+      const docBody = document.getElementById('docBody');
+      try {
+        const res = await fetch(`${activeVersion.path}/${ch.file}`);
+        if (!res.ok) throw new Error('Chapter not found');
+        const md = await res.text();
+        docBody.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
+        styleCallouts(docBody);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        docBody.innerHTML = `<p>Could not load chapter: ${ch.file}</p>`;
+      }
+    }
+
+    function selectVersion(versionId, initialSlug) {
+      activeVersion = manifest.versions.find(v => v.id === versionId) || manifest.versions[0];
+      document.getElementById('versionSelect').value = activeVersion.id;
+      document.getElementById('printLink').href = `print.html?version=${encodeURIComponent(activeVersion.id)}`;
+      loadChapter(initialSlug || activeVersion.chapters[0].slug);
+    }
+
+    async function init() {
+      const res = await fetch('versions.json');
+      manifest = await res.json();
+      const select = document.getElementById('versionSelect');
+      manifest.versions.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        select.appendChild(opt);
+      });
+      select.addEventListener('change', () => selectVersion(select.value, activeSlug));
+
+      const params = getParams();
+      selectVersion(params.version || manifest.current, params.chapter);
+    }
+
+    init();
+  </script>
+</body>
+</html>

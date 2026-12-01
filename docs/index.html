@@ -187,6 +187,41 @@
         text-decoration: none;
       }
 
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        text-decoration: none;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
       /* Hero */
       #top {
         scroll-margin-top: 72px;
@@ -644,6 +679,7 @@
         <a class="brand" href="#top">AMP</a>
         <nav class="nav" aria-label="Primary">
           <a href="#downloads">Downloads</a>
+          <a href="./manual/index.html">User Manual</a>
           <a href="#requirements">Requirements</a>
           <a href="#versions">Beta &amp; Older</a>
           <a href="#support">Open Source</a>
@@ -681,6 +717,10 @@
             <p class="hero-lead">
               A standalone desktop utility for radio stations, community broadcasters, and studios to schedule, play, read, and log announcements, underwriting spots, PSAs, and drops — offline-first and synced across workstations through a shared station folder.
             </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="./manual/index.html">User Manual &amp; Training</a>
+              <a class="btn-secondary" href="./manual/print.html?version=v1.0">Save Manual as PDF</a>
+            </div>
           </div>
         </div>
       </div>
@@ -823,7 +863,8 @@
       <div class="container footer-inner">
         <span>AMP — Announcement Media Player · Free &amp; Open Source (GPLv3)</span>
         <div class="footer-links">
-          <a href="https://github.com/JON99999/AMP#installation--authorization" rel="noopener noreferrer">User Guide</a>
+          <a href="./manual/index.html">User Manual &amp; Training</a>
+          <a href="./manual/print.html?version=v1.0">Save Manual as PDF</a>
           <a href="https://github.com/JON99999/AMP/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
           <a href="https://github.com/JON99999/AMP/releases" rel="noopener noreferrer">All Releases</a>
           <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">Source Code</a>

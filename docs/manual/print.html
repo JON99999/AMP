@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMP User Manual — Printable PDF Edition</title>
+  <link rel="stylesheet" href="assets/manual.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="index.html">← Back to Interactive Manual</a>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <main class="content" style="margin:0 auto;">
+    <section class="print-cover">
+      <p style="text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);font-weight:700;">Announcement Media Player</p>
+      <h1 style="font-size:2.6rem;margin:8px 0;">AMP User Manual &amp; Training Guide</h1>
+      <p id="coverMeta" style="font-size:1.1rem;color:var(--muted);"></p>
+      <hr style="margin:24px 0;border:none;border-top:1px solid var(--border);" />
+      <p>Prepared for on-air hosts, producers, and station coordinators.</p>
+    </section>
+    <div id="combinedContent"><p>Preparing full manual for printing...</p></div>
+  </main>
+
+  <script>
+    async function loadAll() {
+      const params = new URLSearchParams(window.location.search);
+      const res = await fetch('versions.json');
+      const manifest = await res.json();
+      const ver = manifest.versions.find(v => v.id === params.get('version')) || manifest.versions[0];
+      document.getElementById('coverMeta').textContent = `Manual ${ver.label} • For AMP v${ver.appRelease} • Updated ${ver.updated}`;
+
+      const container = document.getElementById('combinedContent');
+      container.innerHTML = '';
+
+      for (const ch of ver.chapters) {
+        const chRes = await fetch(`${ver.path}/${ch.file}`);
+        const md = await chRes.text();
+        const sec = document.createElement('section');
+        sec.className = 'print-chapter';
+        sec.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
+        sec.querySelectorAll('blockquote').forEach(bq => {
+          const text = bq.textContent.trim().toUpperCase();
+          if (text.startsWith('TIP:')) bq.classList.add('callout-tip');
+          if (text.startsWith('WARNING:') || text.startsWith('IMPORTANT:')) bq.classList.add('callout-warn');
+        });
+        container.appendChild(sec);
+      }
+    }
+    loadAll();
+  </script>
+</body>
+</html>
