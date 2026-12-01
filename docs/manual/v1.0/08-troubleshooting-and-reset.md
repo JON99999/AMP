@@ -4,7 +4,7 @@ AMP is designed to protect your broadcast if a shared drive disconnects or a loc
 
 ## If You See "Connection Lost — Offline Folder"
 
-1. Check that your shared drive app (Google Drive for Desktop, Dropbox, or network drive) is running and signed in.
+1. Check that your shared drive app (Google Drive for Desktop, Microsoft OneDrive, Dropbox, or network drive) is running and signed in.
 2. Confirm you can open your **AMP FOLDER** normally in File Explorer (Windows) or Finder (macOS).
 3. Return to AMP and click **Retry Sync**.
 4. If the folder is accessible on disk but schedule data still fails to load, click **Reset Cache & Reload** (keeps your folder paths) or **Configure Folders** to re-select your **AMP FOLDER**.
@@ -26,7 +26,9 @@ If AMP feels stuck after an upgrade or displays stale cached audio:
 
 > **WARNING:** Only click **Factory Reset** (**Full Factory Reset**) if you want to clear all saved folder links and restart AMP in an unconfigured state. Neither **Reset Prefs** nor **Factory Reset** deletes files inside your station's shared folder.
 
-## Getting Help
+## Getting Help & Official Links
 
-- Report bugs or ask questions at `https://github.com/JON99999/AMP/issues`.
-- Include your AMP version number (from **Help -> About AMP** on Windows or **AMP -> About AMP** on macOS) and your operating system.
+- **AMP Website & Downloads:** [https://get-amp.pages.dev/](https://get-amp.pages.dev/)
+- **GitHub Repository & Source Code:** [https://github.com/JON99999/AMP](https://github.com/JON99999/AMP)
+- **Report Bugs or Ask Questions:** [https://github.com/JON99999/AMP/issues](https://github.com/JON99999/AMP/issues)
+- When reporting an issue, include your AMP version number (from **Help -> About AMP** on Windows or **AMP -> About AMP** on macOS) and your operating system.

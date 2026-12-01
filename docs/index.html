@@ -128,6 +128,9 @@
       }
 
       .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
         font-size: 1.125rem;
         font-weight: 700;
         letter-spacing: -0.02em;
@@ -138,6 +141,14 @@
 
       .brand:hover {
         text-decoration: none;
+      }
+
+      .brand-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        object-fit: contain;
+        display: block;
       }
 
       .nav {
@@ -214,12 +225,45 @@
         text-decoration: none;
       }
 
-      .hero-actions {
+      .manual-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+      }
+
+      .manual-panel-text {
+        max-width: 60ch;
+      }
+
+      .manual-panel-text p {
+        margin: 6px 0 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      .manual-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 10px;
-        margin-top: 18px;
+      }
+
+      .highlight-free {
+        display: inline-block;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--focus);
+        background: var(--accent-soft);
+        padding: 1px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
       }
 
       /* Hero */
@@ -676,7 +720,18 @@
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand" href="#top">AMP</a>
+        <a class="brand" href="#top">
+          <img
+            class="brand-icon"
+            src="./assets/amp-icon.png"
+            alt="AMP icon"
+            width="26"
+            height="26"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <span>AMP</span>
+        </a>
         <nav class="nav" aria-label="Primary">
           <a href="#downloads">Downloads</a>
           <a href="./manual/index.html">User Manual</a>
@@ -717,10 +772,6 @@
             <p class="hero-lead">
               A standalone desktop utility for radio stations, community broadcasters, and studios to schedule, play, read, and log announcements, underwriting spots, PSAs, and drops — offline-first and synced across workstations through a shared station folder.
             </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="./manual/index.html">User Manual &amp; Training</a>
-              <a class="btn-secondary" href="./manual/print.html?version=v1.0">Save Manual as PDF</a>
-            </div>
           </div>
         </div>
       </div>
@@ -735,6 +786,21 @@
 
         <div id="latest-downloads-container">
           <div class="status-box">Loading download links from GitHub Releases...</div>
+        </div>
+      </section>
+
+      <section id="manual" aria-labelledby="manual-heading">
+        <div class="manual-panel">
+          <div class="manual-panel-text">
+            <h2 id="manual-heading">User Manual &amp; Training</h2>
+            <p>
+              Step-by-step installation, Google Drive / cloud sync setup, daily on-air workflows, practice packs, and a printable full-manual PDF edition.
+            </p>
+          </div>
+          <div class="manual-actions">
+            <a class="btn-primary" href="./manual/index.html">User Manual &amp; Training</a>
+            <a class="btn-secondary" href="./manual/print.html?version=v1.0">Save Manual as PDF</a>
+          </div>
         </div>
       </section>
 
@@ -778,7 +844,7 @@
               <li>Works fully offline or synchronized across studio PCs via Google Drive, Dropbox, OneDrive, or LAN shares.</li>
             </ul>
             <p class="req-note">
-              See the <a href="https://github.com/JON99999/AMP#first-time-configuration--folder-setup" rel="noopener noreferrer">User Guide setup section</a> for folder configuration, installation, and macOS <code>.noindex</code> tips.
+              See the <a href="./manual/index.html?version=v1.0&amp;chapter=02-installing-amp">User Manual setup section</a> for Google Drive / cloud-sync configuration, installation, and macOS <code>.noindex</code> tips.
             </p>
           </div>
         </div>
@@ -839,18 +905,17 @@
 
         <div class="support-panel">
           <p>
-            This app is open source and free of charge. If you want to use it for commercial use, please
+            This app is open source and <strong class="highlight-free">FREE OF CHARGE</strong>. If you want to use it for commercial use, please
             <a href="https://github.com/JON99999/AMP/issues" rel="noopener noreferrer">contact the author first</a>.
           </p>
           <p>
             If you are using it for non-profit, educational, or personal use, and you had a budget for a product like this, please consider donating to
-            <a href="https://crstl.fm" rel="noopener noreferrer">crstl.fm</a>
-            (<a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">donate here</a>)
+            <strong>Community Radio St. Louis</strong> (<a href="https://crstl.fm" rel="noopener noreferrer">crstl.fm</a> — <a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">donate here</a>)
             or your local community radio station, or giving back to the artists in your community. <strong>#WeBuyMerch</strong>
           </p>
           <div class="support-links">
-            <a href="https://crstl.fm" rel="noopener noreferrer">Visit crstl.fm</a>
-            <a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">Donate to CRSTL</a>
+            <a href="https://crstl.fm" rel="noopener noreferrer">Visit Community Radio St. Louis (crstl.fm)</a>
+            <a href="https://www.radiostlouis.org/donate" rel="noopener noreferrer">Donate to Community Radio St. Louis (CRSTL)</a>
             <a href="https://github.com/JON99999/AMP/issues" rel="noopener noreferrer">Contact / Report an Issue</a>
             <a href="https://github.com/JON99999/AMP/blob/main/LICENSE" rel="noopener noreferrer">GNU GPLv3 License</a>
             <a href="https://github.com/JON99999/AMP/blob/main/OPEN_SOURCE_LICENSES.md" rel="noopener noreferrer">Open-Source Libraries</a>

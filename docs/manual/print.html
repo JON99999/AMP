@@ -3,36 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMP User Manual — Printable PDF Edition</title>
+  <title>AMP User Manual — Full Printable Edition</title>
+  <link rel="icon" type="image/png" href="../assets/amp-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="assets/manual.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
-<body>
+<body class="print-mode">
   <header class="topbar no-print">
-    <a class="brand" href="index.html">← Back to Interactive Manual</a>
-    <div class="controls">
-      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img
+          class="brand-icon"
+          src="../assets/amp-icon.png"
+          alt="AMP icon"
+          width="26"
+          height="26"
+          onerror="this.style.display='none'"
+        />
+        <span>← Back to Interactive Manual</span>
+      </a>
+      <div class="controls">
+        <a class="btn" href="../index.html">AMP Main Page</a>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
     </div>
   </header>
 
   <main class="content" style="margin:0 auto;">
     <section class="print-cover">
-      <p style="text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);font-weight:700;">Announcement Media Player</p>
-      <h1 style="font-size:2.6rem;margin:8px 0;">AMP User Manual &amp; Training Guide</h1>
-      <p id="coverMeta" style="font-size:1.1rem;color:var(--muted);"></p>
-      <hr style="margin:24px 0;border:none;border-top:1px solid var(--border);" />
-      <p>Prepared for on-air hosts, producers, and station coordinators.</p>
+      <div class="print-cover-brand">
+        <img
+          class="print-cover-icon"
+          src="../assets/amp-icon.png"
+          alt="AMP — Announcement Media Player icon"
+          width="64"
+          height="64"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <p class="print-cover-kicker">Announcement Media Player</p>
+          <h1 class="print-cover-title">AMP User Manual &amp; Training Guide</h1>
+        </div>
+      </div>
+      <p id="coverMeta" style="font-size:1rem;color:var(--text-muted);margin:0 0 12px;"></p>
+      <p style="margin:0;">Prepared for on-air hosts, producers, and station coordinators.</p>
+      <div class="print-cover-links">
+        <p><strong>Official AMP Website &amp; Downloads:</strong> <a href="https://get-amp.pages.dev/" rel="noopener noreferrer">https://get-amp.pages.dev/</a></p>
+        <p><strong>Interactive Online Manual:</strong> <a href="https://get-amp.pages.dev/manual/" rel="noopener noreferrer">https://get-amp.pages.dev/manual/</a></p>
+        <p><strong>GitHub Repository &amp; Issues:</strong> <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">https://github.com/JON99999/AMP</a></p>
+      </div>
     </section>
     <div id="combinedContent"><p>Preparing full manual for printing...</p></div>
   </main>
 
   <script>
+    function enhancePrintedSection(sec) {
+      sec.querySelectorAll('blockquote').forEach(bq => {
+        const text = bq.textContent.trim().toUpperCase();
+        if (text.startsWith('TIP:')) bq.classList.add('callout-tip');
+        if (text.startsWith('WARNING:') || text.startsWith('IMPORTANT:')) bq.classList.add('callout-warn');
+      });
+
+      sec.querySelectorAll('a[href^="http"]').forEach(link => {
+        link.setAttribute('rel', 'noopener noreferrer');
+        const href = link.getAttribute('href') || '';
+        const text = link.textContent.trim();
+        const normalizedHref = href.replace(/\/$/, '');
+        if (href && !text.includes(normalizedHref)) {
+          const urlSpan = document.createElement('span');
+          urlSpan.className = 'printed-url';
+          urlSpan.textContent = ` (${href})`;
+          link.insertAdjacentElement('afterend', urlSpan);
+        }
+      });
+    }
+
     async function loadAll() {
       const params = new URLSearchParams(window.location.search);
       const res = await fetch('versions.json');
       const manifest = await res.json();
       const ver = manifest.versions.find(v => v.id === params.get('version')) || manifest.versions[0];
-      document.getElementById('coverMeta').textContent = `Manual ${ver.label} • For AMP v${ver.appRelease} • Updated ${ver.updated}`;
+      document.getElementById('coverMeta').textContent = `Manual ${ver.label} · For AMP v${ver.appRelease} · Updated ${ver.updated}`;
 
       const container = document.getElementById('combinedContent');
       container.innerHTML = '';
@@ -43,11 +100,7 @@
         const sec = document.createElement('section');
         sec.className = 'print-chapter';
         sec.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
-        sec.querySelectorAll('blockquote').forEach(bq => {
-          const text = bq.textContent.trim().toUpperCase();
-          if (text.startsWith('TIP:')) bq.classList.add('callout-tip');
-          if (text.startsWith('WARNING:') || text.startsWith('IMPORTANT:')) bq.classList.add('callout-warn');
-        });
+        enhancePrintedSection(sec);
         container.appendChild(sec);
       }
     }

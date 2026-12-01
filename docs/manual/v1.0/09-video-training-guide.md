@@ -6,9 +6,12 @@ Use the practice packs and short video walkthroughs below to learn AMP at your o
 
 Each practice pack is a self-contained, fictional parody radio station using AMP `v1.0.0`'s 5-folder layout (`settings/`, `logs/`, `media_announcements/`, `media_evergreens/`, `media_shows/`) with spoken-word `.mp3` spots and `.txt` live-read scripts:
 
-- **[Download WKRP 1530 AM (`AMP_Demo_WKRP_v1.0.zip`)](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_WKRP_v1.0.zip)** — Classic rock & talk parody (*Dr. Johnny Fever*, *Venus Flytrap*, *Les Nessman*, *Red Wigglers*).
-- **[Download KACE 98.7 FM (`AMP_Demo_Tapeheads_v1.0.zip`)](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_Tapeheads_v1.0.zip)** — 80s/90s indie & video parody (*Video Aces*, *Swanky Modes*, *Championship Vinyl*, *Mo Fuzz's Services*, and *Johnny Gasparini's Two Dollars*).
-- **[Download KUHF 620 AM (`AMP_Demo_KUHF_v1.0.zip`)](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_KUHF_v1.0.zip)** — Weird Al *UHF* radio parody (*George Newman*, *Stanley Spadowski's Firehose*, *Mr. Butterfingers*, *Spatula City*, and *Dr. Demento Overnight*).
+- **WKRP 1530 AM (`AMP_Demo_WKRP_v1.0.zip`)** — Classic rock & talk parody (*Dr. Johnny Fever*, *Venus Flytrap*, *Les Nessman*, *Red Wigglers*).
+  Download: [https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_WKRP_v1.0.zip](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_WKRP_v1.0.zip)
+- **KACE 98.7 FM (`AMP_Demo_Tapeheads_v1.0.zip`)** — 80s/90s indie & video parody (*Video Aces*, *Swanky Modes*, *Championship Vinyl*, *Mo Fuzz's Services*, and *Johnny Gasparini's Two Dollars*).
+  Download: [https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_Tapeheads_v1.0.zip](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_Tapeheads_v1.0.zip)
+- **KUHF 620 AM (`AMP_Demo_KUHF_v1.0.zip`)** — Weird Al *UHF* radio parody (*George Newman*, *Stanley Spadowski's Firehose*, *Mr. Butterfingers*, *Spatula City*, and *Dr. Demento Overnight*).
+  Download: [https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_KUHF_v1.0.zip](https://raw.githubusercontent.com/JON99999/AMP/demo-assets/AMP_Demo_KUHF_v1.0.zip)
 
 ### How to Load a Practice Pack
 
@@ -28,7 +31,7 @@ Each practice pack is a self-contained, fictional parody radio station using AMP
 
 | Part | Topic | Target Length | Demo Action Covered |
 | :--- | :--- | :--- | :--- |
-| **Part 1** | Downloading & Installing AMP | ~3 min | Visiting `get-amp.pages.dev`, choosing **AMP Live**, **AMP Studio**, or **AMP Admin**, and clearing SmartScreen / Gatekeeper. |
+| **Part 1** | Downloading & Installing AMP | ~3 min | Visiting [https://get-amp.pages.dev/](https://get-amp.pages.dev/), choosing **AMP Live**, **AMP Studio**, or **AMP Admin**, and clearing SmartScreen / Gatekeeper. |
 | **Part 2** | First Launch & Connecting Folders | ~2.5 min | Opening **Folders**, selecting **AMP FOLDER**, clicking **Save and Close**, and verifying the **Player** loads. |
 | **Part 3** | Running Your Show on the Player | ~4 min | Playing `.mp3` spots, opening **Live Read**, clicking **Log as Read**, and triggering **Play mp3**. |
 | **Part 4** | Calendar, Logs & Admin Tour | ~3.5 min | Viewing **Calendar** / **Announcements** / **Shows** in **AMP Admin**, and exporting **CSV** / **XLSX** in **Log**. |

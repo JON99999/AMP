@@ -4,44 +4,120 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMP User Manual &amp; Training</title>
+  <link rel="icon" type="image/png" href="../assets/amp-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="assets/manual.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">
-      <span>AMP</span>
-      <span class="brand-badge">User Manual</span>
-    </a>
-    <div class="controls">
-      <label for="versionSelect" style="font-size:0.85rem;color:var(--muted);">Version:</label>
-      <select id="versionSelect" aria-label="Manual version"></select>
-      <a id="printLink" class="btn btn-primary" href="print.html?version=v1.0">Save / Print Full PDF</a>
-      <a class="btn" href="../index.html">Downloads</a>
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <img
+          class="brand-icon"
+          src="../assets/amp-icon.png"
+          alt="AMP icon"
+          width="26"
+          height="26"
+          onerror="this.style.display='none'"
+        />
+        <span>AMP</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#downloads">Downloads</a>
+        <a href="./index.html" aria-current="page">User Manual</a>
+        <a href="../index.html#requirements">Requirements</a>
+        <a href="../index.html#versions">Beta &amp; Older</a>
+        <a href="../index.html#support">Open Source</a>
+        <a href="../index.html#support">Cost</a>
+        <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a class="btn-primary" href="../index.html#downloads">Get AMP</a>
     </div>
   </header>
+
+  <div class="manual-bar">
+    <div class="container manual-bar-inner">
+      <div class="manual-title-wrap">
+        <div class="manual-icon-frame">
+          <img
+            src="../assets/amp-icon.png"
+            alt="AMP application icon"
+            width="28"
+            height="28"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div>
+          <p class="manual-title">AMP User Manual &amp; Training</p>
+          <p class="manual-subtitle" id="manualMeta">Announcement Media Player documentation</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="versionSelect">Version:</label>
+        <select id="versionSelect" aria-label="Manual version"></select>
+        <a id="printLink" class="btn btn-primary" href="print.html?version=v1.0">Full Manual (Print / PDF)</a>
+      </div>
+    </div>
+  </div>
 
   <div class="layout">
     <aside class="sidebar">
       <h2>Chapters</h2>
       <ul id="tocList" class="toc-list"></ul>
+      <div class="sidebar-links">
+        <span class="sidebar-links-label">Official Links</span>
+        <a href="https://get-amp.pages.dev/" rel="noopener noreferrer">AMP Home (get-amp.pages.dev)</a>
+        <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">GitHub (github.com/JON99999/AMP)</a>
+      </div>
     </aside>
     <main class="content">
       <article id="docBody"><p>Loading manual...</p></article>
-      <nav id="chapterNav" class="chapter-nav"></nav>
+      <nav id="chapterNav" class="chapter-nav" aria-label="Chapter navigation"></nav>
     </main>
   </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>AMP — Announcement Media Player · Free &amp; Open Source (GPLv3)</span>
+      <div class="footer-links">
+        <a href="../index.html">AMP Home (get-amp.pages.dev)</a>
+        <a id="footerPrintLink" href="print.html?version=v1.0">Save Manual as PDF</a>
+        <a href="https://github.com/JON99999/AMP/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/JON99999/AMP/releases" rel="noopener noreferrer">All Releases</a>
+        <a href="https://github.com/JON99999/AMP" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     let manifest = null;
     let activeVersion = null;
     let activeSlug = null;
 
-    function styleCallouts(container) {
+    function enhanceRenderedContent(container) {
       container.querySelectorAll('blockquote').forEach(bq => {
         const text = bq.textContent.trim().toUpperCase();
         if (text.startsWith('TIP:')) bq.classList.add('callout-tip');
         if (text.startsWith('WARNING:') || text.startsWith('IMPORTANT:')) bq.classList.add('callout-warn');
+      });
+
+      container.querySelectorAll('a[href^="http"]').forEach(link => {
+        link.setAttribute('rel', 'noopener noreferrer');
+        const href = link.getAttribute('href') || '';
+        const text = link.textContent.trim();
+        const normalizedHref = href.replace(/\/$/, '');
+        if (href && !text.includes(normalizedHref)) {
+          const urlSpan = document.createElement('span');
+          urlSpan.className = 'printed-url';
+          urlSpan.textContent = ` (${href})`;
+          link.insertAdjacentElement('afterend', urlSpan);
+        }
       });
     }
 
@@ -89,7 +165,7 @@
       if (prev) {
         const a = document.createElement('a');
         a.className = 'btn';
-        a.href = `?version=${activeVersion.id}&chapter=${prev.slug}`;
+        a.href = `?version=${encodeURIComponent(activeVersion.id)}&chapter=${encodeURIComponent(prev.slug)}`;
         a.textContent = `← ${prev.title}`;
         a.onclick = (e) => { e.preventDefault(); loadChapter(prev.slug); };
         left.appendChild(a);
@@ -99,7 +175,7 @@
       if (next) {
         const a = document.createElement('a');
         a.className = 'btn btn-primary';
-        a.href = `?version=${activeVersion.id}&chapter=${next.slug}`;
+        a.href = `?version=${encodeURIComponent(activeVersion.id)}&chapter=${encodeURIComponent(next.slug)}`;
         a.textContent = `${next.title} →`;
         a.onclick = (e) => { e.preventDefault(); loadChapter(next.slug); };
         right.appendChild(a);
@@ -122,7 +198,7 @@
         if (!res.ok) throw new Error('Chapter not found');
         const md = await res.text();
         docBody.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
-        styleCallouts(docBody);
+        enhanceRenderedContent(docBody);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         docBody.innerHTML = `<p>Could not load chapter: ${ch.file}</p>`;
@@ -132,7 +208,10 @@
     function selectVersion(versionId, initialSlug) {
       activeVersion = manifest.versions.find(v => v.id === versionId) || manifest.versions[0];
       document.getElementById('versionSelect').value = activeVersion.id;
-      document.getElementById('printLink').href = `print.html?version=${encodeURIComponent(activeVersion.id)}`;
+      const printUrl = `print.html?version=${encodeURIComponent(activeVersion.id)}`;
+      document.getElementById('printLink').href = printUrl;
+      document.getElementById('footerPrintLink').href = printUrl;
+      document.getElementById('manualMeta').textContent = `For AMP v${activeVersion.appRelease} · Updated ${activeVersion.updated}`;
       loadChapter(initialSlug || activeVersion.chapters[0].slug);
     }
 
