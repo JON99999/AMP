@@ -280,6 +280,164 @@ export function getAnnouncementsForSlot(
   return announcements.filter(s => isAnnouncementScheduledAtSlot(s, slotDate, options));
 }
 
+/**
+ * Finds the earliest future scheduled slot strictly after `afterDate` across all enabled,
+ * non-deleted announcements. Scans weekly recurring schedules over at most 8 days from the
+ * later of `afterDate` or `announcement.startDate`, keeping runtime sub-millisecond.
+ */
+export function findNextScheduledAnnouncementSlot(
+  announcements: Announcement[],
+  afterDate: Date | string | number
+): Date | null {
+  if (!Array.isArray(announcements) || announcements.length === 0) return null;
+
+  const afterObj = afterDate instanceof Date ? afterDate : new Date(afterDate);
+  const afterMs = afterObj.getTime();
+  if (Number.isNaN(afterMs)) return null;
+
+  // Start checking from the next full minute strictly after `afterDate`
+  const startSearch = new Date(
+    afterObj.getFullYear(),
+    afterObj.getMonth(),
+    afterObj.getDate(),
+    afterObj.getHours(),
+    afterObj.getMinutes() + 1,
+    0,
+    0
+  );
+
+  const parseLocalPrefixDate = (prefix: string): Date | null => {
+    const m = prefix.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return null;
+    const d = new Date(
+      Number(m[1]),
+      Number(m[2]) - 1,
+      Number(m[3]),
+      Number(m[4]),
+      Number(m[5]),
+      0,
+      0
+    );
+    return Number.isNaN(d.getTime()) ? null : d;
+  };
+
+  let bestSlot: Date | null = null;
+
+  for (const ann of announcements) {
+    if (!ann || ann.isDeleted || !ann.enabled) continue;
+    const annMinute = Math.max(0, Math.min(59, Number(ann.minute) || 0));
+
+    if (ann.type === AnnouncementType.ONE_TIME) {
+      if (!ann.date || ann.time === undefined || ann.time === '') continue;
+      const m = ann.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const hour = parseInt(String(ann.time), 10);
+      if (!m || Number.isNaN(hour)) continue;
+      const candidate = new Date(
+        Number(m[1]),
+        Number(m[2]) - 1,
+        Number(m[3]),
+        hour,
+        annMinute,
+        0,
+        0
+      );
+      const candMs = candidate.getTime();
+      if (candMs <= afterMs) continue;
+      if (bestSlot && candMs >= bestSlot.getTime()) continue;
+      if (isAnnouncementScheduledAtSlot(ann, candidate)) {
+        bestSlot = candidate;
+      }
+      continue;
+    }
+
+    if (
+      ann.type !== AnnouncementType.BASIC_HOURLY &&
+      ann.type !== AnnouncementType.ADVANCED
+    ) {
+      continue;
+    }
+
+    if (ann.endDate && ann.endDate.trim()) {
+      const endPrefix = normalizeToLocalDateTimePrefix(ann.endDate, true);
+      const endBound = endPrefix ? parseLocalPrefixDate(endPrefix) : null;
+      if (endBound && endBound.getTime() <= afterMs) continue;
+    }
+
+    let annSearchStart = startSearch;
+    if (ann.startDate && ann.startDate.trim()) {
+      const startPrefix = normalizeToLocalDateTimePrefix(ann.startDate, false);
+      const startBound = startPrefix ? parseLocalPrefixDate(startPrefix) : null;
+      if (startBound && startBound.getTime() > annSearchStart.getTime()) {
+        annSearchStart = startBound;
+      }
+    }
+
+    if (bestSlot && annSearchStart.getTime() >= bestSlot.getTime()) continue;
+
+    const baseYear = annSearchStart.getFullYear();
+    const baseMonth = annSearchStart.getMonth();
+    const baseDay = annSearchStart.getDate();
+
+    const useGridRules =
+      ann.type === AnnouncementType.ADVANCED &&
+      Array.isArray(ann.gridRules) &&
+      ann.gridRules.length > 0;
+    const gridRuleSet = useGridRules ? new Set(ann.gridRules) : null;
+
+    let foundForAnn = false;
+    for (let dayOffset = 0; dayOffset < 8 && !foundForAnn; dayOffset++) {
+      const dayMidnight = new Date(baseYear, baseMonth, baseDay + dayOffset, 0, 0, 0, 0);
+      if (bestSlot && dayMidnight.getTime() >= bestSlot.getTime()) break;
+
+      const dayOfWeek = dayMidnight.getDay();
+
+      if (!useGridRules) {
+        const hasDay =
+          ann.type === AnnouncementType.BASIC_HOURLY
+            ? !Array.isArray(ann.days) || ann.days.length === 0 || ann.days.includes(dayOfWeek)
+            : Array.isArray(ann.days) && ann.days.includes(dayOfWeek);
+        if (!hasDay) continue;
+      }
+
+      const startHour = dayOffset === 0 ? annSearchStart.getHours() : 0;
+      for (let h = startHour; h < 24; h++) {
+        if (gridRuleSet) {
+          if (!gridRuleSet.has(`${dayOfWeek}-${h}`)) continue;
+        } else {
+          const hasHour =
+            ann.type === AnnouncementType.BASIC_HOURLY
+              ? !Array.isArray(ann.hours) || ann.hours.length === 0 || ann.hours.includes(h)
+              : Array.isArray(ann.hours) && ann.hours.includes(h);
+          if (!hasHour) continue;
+        }
+
+        const candidate = new Date(
+          baseYear,
+          baseMonth,
+          baseDay + dayOffset,
+          h,
+          annMinute,
+          0,
+          0
+        );
+        const candMs = candidate.getTime();
+        if (candMs <= afterMs) continue;
+        if (bestSlot && candMs >= bestSlot.getTime()) {
+          foundForAnn = true;
+          break;
+        }
+        if (isAnnouncementScheduledAtSlot(ann, candidate)) {
+          bestSlot = candidate;
+          foundForAnn = true;
+          break;
+        }
+      }
+    }
+  }
+
+  return bestSlot;
+}
+
 // ============================================================================
 // 3. TIME-GATE WINDOW RESOLUTION, VALIDATION & MULTI-ITEM ROTATION (1, 2, 3)
 // ============================================================================

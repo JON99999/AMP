@@ -2,6 +2,8 @@
 
 **AMP (Announcement Media Player)** is a cross-platform desktop scheduling, playback, live-read, and logging utility designed to coordinate announcements and interstitials for radio stations, community broadcasters, podcast networks, and studio production workflows.
 
+**Download AMP:** [https://get-amp.pages.dev/](https://get-amp.pages.dev/)
+
 ---
 
 ## Overview & Key Features

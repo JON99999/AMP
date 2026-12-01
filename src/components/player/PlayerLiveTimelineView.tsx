@@ -14,12 +14,14 @@ import {
 } from '../../lib/utils';
 import { isLogForStationSlot } from '../../lib/compatibility';
 import { getAdminMessagesForShowOccurrence } from '../../lib/adminMessages';
+import { findNextScheduledAnnouncementSlot } from '../../lib/scheduleEngine';
 import { InFlowLiveSpacer, LiveSpacerInfo } from './PlayerShowSpacer';
 import { LiveToBeCard, LiveCardEntry } from './PlayerAnnouncementCard';
 import { PlayerAdminMessageCard } from './PlayerAdminMessageCard';
 
 interface PlayerLiveTimelineViewProps {
   timeline: Date[];
+  announcements: Announcement[];
   shows: Show[];
   effectiveShow: Show | null;
   logs: LogEntry[];
@@ -51,6 +53,7 @@ interface PlayerLiveTimelineViewProps {
 
 export function PlayerLiveTimelineView({
   timeline,
+  announcements,
   shows,
   effectiveShow,
   logs,
@@ -213,6 +216,38 @@ export function PlayerLiveTimelineView({
       c.slot.getTime() > nowEndMs &&
       c.slot.getTime() <= maxWindowMs
   );
+
+  const firstFutureCardMs = futureCards.length > 0 ? futureCards[0].slot.getTime() : null;
+  const nextAnnouncementSlot = React.useMemo(() => {
+    if (firstFutureCardMs !== null) {
+      return new Date(firstFutureCardMs);
+    }
+    return findNextScheduledAnnouncementSlot(announcements, new Date(maxWindowMs));
+  }, [announcements, firstFutureCardMs, maxWindowMs]);
+
+  const nowDateRef = nowClock || now;
+  const nextAnnouncementLabel = React.useMemo(() => {
+    if (!nextAnnouncementSlot) {
+      return 'No upcoming announcements scheduled';
+    }
+    const hoursAway = (nextAnnouncementSlot.getTime() - nowMinuteMs) / (60 * 60 * 1000);
+    const isDifferentDay =
+      nextAnnouncementSlot.getFullYear() !== nowDateRef.getFullYear() ||
+      nextAnnouncementSlot.getMonth() !== nowDateRef.getMonth() ||
+      nextAnnouncementSlot.getDate() !== nowDateRef.getDate();
+    if (hoursAway > 12 && isDifferentDay) {
+      const dateFmt =
+        nextAnnouncementSlot.getFullYear() === nowDateRef.getFullYear()
+          ? 'MMM d'
+          : 'MMM d, yyyy';
+      return `Next Announcement: ${format(nextAnnouncementSlot, dateFmt)}`;
+    }
+    return `Next Announcement: ${format(nextAnnouncementSlot, 'h:mm a')}`;
+  }, [nextAnnouncementSlot, nowMinuteMs]);
+
+  const nextAnnouncementTitle = nextAnnouncementSlot
+    ? format(nextAnnouncementSlot, 'EEE, MMM d, yyyy · h:mm a')
+    : undefined;
 
   const pastSpacers = allSpacers.filter(
     (sp) => sp.slot.getTime() >= minWindowMs && sp.slot.getTime() < nowStartMs
@@ -546,10 +581,11 @@ export function PlayerLiveTimelineView({
                 style={{ backgroundColor: nowActiveShade.bg }}
               >
                 <div className="flex items-center justify-center py-3.5 px-3 rounded border border-slate-300 bg-white shadow-2xs text-center">
-                  <span className="text-xs font-sans font-bold text-slate-600 tabular-nums">
-                    {futureCards.length > 0
-                      ? `Next announcement at ${format(futureCards[0].slot, 'h:mm a')}`
-                      : 'No upcoming announcements scheduled'}
+                  <span
+                    className="text-xs font-sans font-bold text-slate-600 tabular-nums"
+                    title={nextAnnouncementTitle}
+                  >
+                    {nextAnnouncementLabel}
                   </span>
                 </div>
               </div>
@@ -600,8 +636,11 @@ export function PlayerLiveTimelineView({
       {/* Future Cards & Future In-Flow Spacers */}
       <div className="w-[200px] mx-auto flex flex-col">
         {futureEntries.length === 0 ? (
-          <div className="text-center py-2 text-[11px] text-slate-400 font-medium italic">
-            No future items in window
+          <div
+            className="text-center py-2 text-xs text-slate-500 font-medium tabular-nums"
+            title={nextAnnouncementTitle}
+          >
+            {nextAnnouncementLabel}
           </div>
         ) : (
           futureEntries.map((entry) =>

@@ -1319,7 +1319,7 @@ export const AppOverlays: React.FC<AppOverlaysProps> = ({
                   onClick={onDismissSyncProgressModal}
                   className="w-full sm:w-auto px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold uppercase rounded border border-slate-700 transition cursor-pointer text-center"
                 >
-                  Just Show Me Anyway
+                  Use AMP while data loads
                 </button>
               </div>
             </motion.div>

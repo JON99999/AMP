@@ -2077,6 +2077,13 @@ export function AnnouncementEditorView({
                                       isCurrent: gr.id === item.id,
                                     }))}
                                     disabled={isStartLocked}
+                                    title={
+                                      isStartLocked
+                                        ? gatePlayCount > 0
+                                          ? 'Start is in past with plays, cannot be modified.'
+                                          : 'Start is in the past and cannot be modified.'
+                                        : undefined
+                                    }
                                     value={getDatePart(item.startDate)}
                                     onCalendarConfirm={(newDate, prevDate) => {
                                       const prevT = getTimePart(item.startDate) || '00:00';
@@ -2122,39 +2129,43 @@ export function AnnouncementEditorView({
                                     )}
                                   />
                                   <div
-                                    className={cn('shrink-0', isStartLocked && 'pointer-events-none opacity-75')}
+                                    className={cn('shrink-0', isStartLocked && 'cursor-not-allowed opacity-75')}
                                     title={
-                                      !isItemExpired && gatePlayCount > 0
-                                        ? 'Start date & time are locked because this gate has logged plays'
+                                      isStartLocked
+                                        ? gatePlayCount > 0
+                                          ? 'Start is in past with plays, cannot be modified.'
+                                          : 'Start is in the past and cannot be modified.'
                                         : undefined
                                     }
                                   >
-                                    <MilitaryTimeInput
-                                      value={getTimePart(item.startDate)}
-                                      onChange={t => {
-                                        if (isStartLocked) return;
-                                        setLastDateAdjustment(null);
-                                        let d = getDatePart(item.startDate);
-                                        if (!d && t) {
-                                          d = getCurrentDatetimeLocal().split('T')[0];
-                                        }
-                                        const newVal = d ? `${d}T${t || '00:00'}` : '';
-                                        updateGateStartDate(newVal);
-                                      }}
-                                      className={cn(
-                                        'p-0.5 border-0 border-b rounded-none text-xs font-bold outline-none shadow-none focus:ring-0 focus:border-b-2 focus:border-blue-600 h-6.5',
-                                        isStartLocked
-                                          ? 'border-slate-300 bg-slate-100 text-slate-600 cursor-not-allowed'
-                                          : hasStartOverlap
-                                            ? 'border-red-500 bg-red-50 text-red-900 font-bold'
-                                            : hasMissingStart
-                                              ? 'border-amber-500 bg-amber-50/50 text-amber-900 font-bold'
-                                              : hasStartGap
-                                                ? 'border-amber-400 bg-amber-50/40 text-amber-900 font-bold'
-                                                : 'border-blue-300 bg-white text-slate-800'
-                                      )}
-                                      placeholder="hh:mm AM"
-                                    />
+                                    <div className={cn(isStartLocked && 'pointer-events-none')}>
+                                      <MilitaryTimeInput
+                                        value={getTimePart(item.startDate)}
+                                        onChange={t => {
+                                          if (isStartLocked) return;
+                                          setLastDateAdjustment(null);
+                                          let d = getDatePart(item.startDate);
+                                          if (!d && t) {
+                                            d = getCurrentDatetimeLocal().split('T')[0];
+                                          }
+                                          const newVal = d ? `${d}T${t || '00:00'}` : '';
+                                          updateGateStartDate(newVal);
+                                        }}
+                                        className={cn(
+                                          'p-0.5 border-0 border-b rounded-none text-xs font-bold outline-none shadow-none focus:ring-0 focus:border-b-2 focus:border-blue-600 h-6.5',
+                                          isStartLocked
+                                            ? 'border-slate-300 bg-slate-100 text-slate-600 cursor-not-allowed'
+                                            : hasStartOverlap
+                                              ? 'border-red-500 bg-red-50 text-red-900 font-bold'
+                                              : hasMissingStart
+                                                ? 'border-amber-500 bg-amber-50/50 text-amber-900 font-bold'
+                                                : hasStartGap
+                                                  ? 'border-amber-400 bg-amber-50/40 text-amber-900 font-bold'
+                                                  : 'border-blue-300 bg-white text-slate-800'
+                                        )}
+                                        placeholder="hh:mm AM"
+                                      />
+                                    </div>
                                   </div>
                                   {renderInlineUndoButton(`gate-${item.id}-start`)}
                                 </div>
