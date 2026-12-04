@@ -47,6 +47,8 @@ If multiple studio computers share one station schedule and log, install a deskt
    - If your computer uses **Stream files** instead of Mirror files, right-click your AMP station folder in File Explorer or Finder and choose **Offline access -> Available offline**.
 4. Wait for the initial sync to finish before launching AMP so all `.mp3` spots and `.json` files play instantly without streaming lag.
 
+> **IMPORTANT (macOS Time Machine & OS Backups):** Time Machine and local OS backup tools only back up files that are stored locally on disk (hydrated). Cloud-only **Stream files** stubs are skipped. On any computer responsible for backing up your station folder, verify Google Drive is set to **Mirror files** (or the AMP folder is explicitly marked **Available offline**) before archiving or deleting older files.
+
 ### Microsoft OneDrive
 
 1. Download and install OneDrive from [https://www.microsoft.com/en-us/microsoft-365/onedrive/download](https://www.microsoft.com/en-us/microsoft-365/onedrive/download) (or sign in to the built-in Windows OneDrive app).

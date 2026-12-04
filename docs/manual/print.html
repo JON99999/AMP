@@ -88,14 +88,21 @@
       const params = new URLSearchParams(window.location.search);
       const res = await fetch('versions.json');
       const manifest = await res.json();
-      const ver = manifest.versions.find(v => v.id === params.get('version')) || manifest.versions[0];
+      const requested = params.get('version') || manifest.current;
+      const ver =
+        manifest.versions.find(
+          v => v.id === requested || (Array.isArray(v.aliases) && v.aliases.includes(requested))
+        ) || manifest.versions[0];
       document.getElementById('coverMeta').textContent = `Manual ${ver.label} · For AMP v${ver.appRelease} · Updated ${ver.updated}`;
 
       const container = document.getElementById('combinedContent');
       container.innerHTML = '';
 
       for (const ch of ver.chapters) {
-        const chRes = await fetch(`${ver.path}/${ch.file}`);
+        const chUrl = ch.rootFile
+          ? ch.rootFile
+          : `${String(ver.path || '').replace(/\/+$/, '')}/${ch.file}`;
+        const chRes = await fetch(chUrl);
         const md = await chRes.text();
         const sec = document.createElement('section');
         sec.className = 'print-chapter';

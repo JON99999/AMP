@@ -1,11 +1,12 @@
 {
-  "current": "v1.0",
+  "current": "v1.0.1",
   "versions": [
     {
-      "id": "v1.0",
-      "label": "v1.0.x (Current)",
+      "id": "v1.0.1",
+      "aliases": ["v1.0"],
+      "label": "v1.0.1 (Current)",
       "appRelease": "1.0.1",
-      "updated": "2026-12-01",
+      "updated": "2026-12-03",
       "path": "v1.0",
       "chapters": [
         {
@@ -57,6 +58,75 @@
           "slug": "09-video-training-guide",
           "title": "Video Training & Practice Packs",
           "file": "09-video-training-guide.md"
+        },
+        {
+          "slug": "doc-changelog",
+          "title": "What's Changed (Doc Changelog)",
+          "rootFile": "DOC_CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "id": "v1.0.0",
+      "label": "v1.0.0",
+      "appRelease": "1.0.0",
+      "updated": "2026-11-30",
+      "path": "v1.0",
+      "chapters": [
+        {
+          "slug": "00-quick-start",
+          "title": "Quick Start Overview",
+          "file": "00-quick-start.md"
+        },
+        {
+          "slug": "01-choosing-your-edition",
+          "title": "Choosing Your Edition",
+          "file": "01-choosing-your-edition.md"
+        },
+        {
+          "slug": "02-installing-amp",
+          "title": "Installing AMP",
+          "file": "02-installing-amp.md"
+        },
+        {
+          "slug": "03-connecting-your-folders",
+          "title": "Connecting Your Station Folders",
+          "file": "03-connecting-your-folders.md"
+        },
+        {
+          "slug": "04-daily-broadcast-player",
+          "title": "Running Your Show (Player Tab)",
+          "file": "04-daily-broadcast-player.md"
+        },
+        {
+          "slug": "05-live-reads-and-backup-audio",
+          "title": "Live Reads & Backup Audio",
+          "file": "05-live-reads-and-backup-audio.md"
+        },
+        {
+          "slug": "06-schedule-and-calendar",
+          "title": "Schedule & Calendar",
+          "file": "06-schedule-and-calendar.md"
+        },
+        {
+          "slug": "07-reading-and-exporting-logs",
+          "title": "Reading & Exporting Logs",
+          "file": "07-reading-and-exporting-logs.md"
+        },
+        {
+          "slug": "08-troubleshooting-and-reset",
+          "title": "Troubleshooting & Safe Reset",
+          "file": "08-troubleshooting-and-reset.md"
+        },
+        {
+          "slug": "09-video-training-guide",
+          "title": "Video Training & Practice Packs",
+          "file": "09-video-training-guide.md"
+        },
+        {
+          "slug": "doc-changelog",
+          "title": "What's Changed (Doc Changelog)",
+          "rootFile": "DOC_CHANGELOG.md"
         }
       ]
     }

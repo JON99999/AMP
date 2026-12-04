@@ -185,6 +185,23 @@
       nav.appendChild(right);
     }
 
+    function resolveChapterUrl(versionEntry, ch) {
+      if (ch.rootFile) return ch.rootFile;
+      const base = String(versionEntry.path || '').replace(/\/+$/, '');
+      return base ? `${base}/${ch.file}` : ch.file;
+    }
+
+    function findVersionEntry(versionId) {
+      if (!manifest || !Array.isArray(manifest.versions)) return null;
+      if (versionId) {
+        const direct = manifest.versions.find(
+          v => v.id === versionId || (Array.isArray(v.aliases) && v.aliases.includes(versionId))
+        );
+        if (direct) return direct;
+      }
+      return manifest.versions.find(v => v.id === manifest.current) || manifest.versions[0];
+    }
+
     async function loadChapter(slug) {
       const ch = activeVersion.chapters.find(c => c.slug === slug) || activeVersion.chapters[0];
       activeSlug = ch.slug;
@@ -194,19 +211,19 @@
 
       const docBody = document.getElementById('docBody');
       try {
-        const res = await fetch(`${activeVersion.path}/${ch.file}`);
+        const res = await fetch(resolveChapterUrl(activeVersion, ch));
         if (!res.ok) throw new Error('Chapter not found');
         const md = await res.text();
         docBody.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
         enhanceRenderedContent(docBody);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
-        docBody.innerHTML = `<p>Could not load chapter: ${ch.file}</p>`;
+        docBody.innerHTML = `<p>Could not load chapter: ${ch.file || ch.rootFile}</p>`;
       }
     }
 
     function selectVersion(versionId, initialSlug) {
-      activeVersion = manifest.versions.find(v => v.id === versionId) || manifest.versions[0];
+      activeVersion = findVersionEntry(versionId);
       document.getElementById('versionSelect').value = activeVersion.id;
       const printUrl = `print.html?version=${encodeURIComponent(activeVersion.id)}`;
       document.getElementById('printLink').href = printUrl;

@@ -588,6 +588,53 @@
         border-top: 1px solid var(--border);
       }
 
+      .whats-changed-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin-bottom: 18px;
+      }
+
+      .whats-changed-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 10px;
+      }
+
+      .whats-changed-title {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .whats-changed-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.8125rem;
+      }
+
+      .whats-changed-list {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .whats-changed-empty {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
       .older-controls {
         display: flex;
         flex-wrap: wrap;
@@ -783,6 +830,8 @@
             <span class="meta-line" id="latest-release-meta">— Checking GitHub Releases...</span>
           </div>
         </div>
+
+        <div id="latest-whats-changed" hidden></div>
 
         <div id="latest-downloads-container">
           <div class="status-box">Loading download links from GitHub Releases...</div>
@@ -1207,6 +1256,7 @@
             // 1. Latest Stable
             const heroVersion = document.getElementById("hero-version");
             const latestMeta = document.getElementById("latest-release-meta");
+            const latestChanged = document.getElementById("latest-whats-changed");
             const latestContainer = document.getElementById("latest-downloads-container");
 
             if (latestStable) {
@@ -1228,6 +1278,66 @@
                   "Release notes"
                 )
               );
+
+              // Render automatic "What's Changed" summary from latest release body
+              if (latestChanged) {
+                latestChanged.innerHTML = "";
+                const panel = createEl("div", { class: "whats-changed-panel" });
+                const head = createEl("div", { class: "whats-changed-head" });
+                head.appendChild(
+                  createEl("h3", { class: "whats-changed-title" }, `What's Changed in ${latestStable.tag_name}`)
+                );
+                const links = createEl("div", { class: "whats-changed-links" });
+                links.appendChild(
+                  createEl("a", { href: "./manual/index.html?chapter=doc-changelog" }, "User Manual Changelog")
+                );
+                links.appendChild(
+                  createEl(
+                    "a",
+                    {
+                      href: `https://github.com/${REPO}/blob/main/CHANGELOG.md`,
+                      rel: "noopener noreferrer"
+                    },
+                    "Full Technical Changelog"
+                  )
+                );
+                head.appendChild(links);
+                panel.appendChild(head);
+
+                const rawLines = String(latestStable.body || "")
+                  .split(/\r?\n/)
+                  .map((line) => line.trim())
+                  .filter((line) => line.length > 0 && !/^#{1,6}\s/.test(line) && !/^---+$/.test(line));
+                const cleanedItems = rawLines
+                  .map((line) =>
+                    line
+                      .replace(/^[-*•]\s+/, "")
+                      .replace(/\*\*([^*]+)\*\*/g, "$1")
+                      .replace(/`([^`]+)`/g, "$1")
+                      .trim()
+                  )
+                  .filter((line) => line.length > 0 && !/^full changelog:/i.test(line))
+                  .slice(0, 6);
+
+                if (cleanedItems.length > 0) {
+                  const ul = createEl("ul", { class: "whats-changed-list" });
+                  for (const itemText of cleanedItems) {
+                    ul.appendChild(createEl("li", null, itemText));
+                  }
+                  panel.appendChild(ul);
+                } else {
+                  panel.appendChild(
+                    createEl(
+                      "p",
+                      { class: "whats-changed-empty" },
+                      "View the User Manual Changelog or GitHub Release notes above for full details on this release."
+                    )
+                  );
+                }
+
+                latestChanged.appendChild(panel);
+                latestChanged.hidden = false;
+              }
 
               latestContainer.innerHTML = "";
               latestContainer.appendChild(renderReleaseGrid(latestStable, false));
