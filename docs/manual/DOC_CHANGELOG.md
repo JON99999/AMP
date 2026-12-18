@@ -30,6 +30,7 @@ All three editions (**AMP Admin**, **AMP Studio**, and **AMP Live**) share one s
 ### Manual Updates in v1.0.1
 - Updated **Chapter 03 (Connecting Your Station Folders)** with `"Create New AMP Folder"` setup steps.
 - Updated **Chapter 04 (Running Your Show)** with the new `"Next Announcement"` label and `"Use AMP while data loads"` behavior.
+- Updated **Chapter 05 (Live Reads & Backup Audio)** with **Writing & Formatting Live-Read Scripts (`.txt`)**, covering supported inline markup, no-scroll line/row limits (`11–12` rows at `20px` sans), `150` WPM pacing, and phonetic readability tips.
 - Updated **Chapter 08 (Troubleshooting & Safe Reset)** with `Help → Check for Updates...` and fixed the Microsoft OneDrive link.
 - Updated **Chapter 02 (Installing AMP)** with the local-hydration / `"Mirror / Available offline"` note for Mac Time Machine and OS backups.
 
