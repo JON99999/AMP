@@ -12,7 +12,7 @@ Capture all screenshots at a clean **1280x800** AMP window size (or native **250
 | 6 | `v1.0-06-audio-playing.png` | `04-daily-broadcast-player.md` | Active MP3 playback waveform and timer in the **Player** tab |
 | 7 | `v1.0-07-live-read-popout.png` | `05-live-reads-and-backup-audio.md` | **Live Read** pop-out window showing script, **Log as Read**, and **Play mp3** |
 | 8 | `v1.0-08-spot-logged-complete.png` | `05-live-reads-and-backup-audio.md` | Completed/logged spot status (**Played** / **Read**) on the **Player** card |
-| 9 | `v1.0-09-calendar-tab.png` | `06-schedule-and-calendar.md` | Weekly **Calendar** grid in **AMP Admin** with demo shows |
+| 9 | `v1.0-09-calendar-tab.png` | `06-schedule-and-calendar.md` | Weekly **Admin → Calendar** grid in **AMP Admin** with demo shows |
 | 10 | `v1.0-10-log-tab.png` | `07-reading-and-exporting-logs.md` | **Log** tab showing timestamped read/play history |
 | 11 | `v1.0-11-log-export-controls.png` | `07-reading-and-exporting-logs.md` | **Log** tab toolbar showing **Audit Missed**, **CSV**, and **XLSX** export buttons |
 | 12 | `v1.0-12-admin-edit-spot.png` | `06-schedule-and-calendar.md` | **AMP Admin** announcement editor |

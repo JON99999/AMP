@@ -16,7 +16,7 @@ Each practice pack is a self-contained, fictional parody radio station using AMP
 ### How to Load a Practice Pack
 
 1. Download and unzip your chosen practice pack to your Desktop or Documents folder.
-2. Open **AMP Admin** (to explore all tabs including **Calendar**) or **AMP Live** / **AMP Studio** (to practice host playback).
+2. Open **AMP Admin** (to explore all tabs including **Admin**) or **AMP Live** / **AMP Studio** (to practice host playback).
 3. Click **Folders** in the footer bar to open **Settings & Storage Folders** (in **AMP Admin**, click **Enter Admin Mode** first).
 4. Under **AMP FOLDER**, click **Browse**, select the unzipped demo folder (for example, `AMP_Demo_WKRP_v1.0`), and click **Save and Close**.
 5. Click around freely—play spots, open **Live Read**, click **Log as Read**, and inspect the **Log** tab.
@@ -34,5 +34,5 @@ Each practice pack is a self-contained, fictional parody radio station using AMP
 | **Part 1** | Downloading & Installing AMP | ~3 min | Visiting [https://get-amp.pages.dev/](https://get-amp.pages.dev/), choosing **AMP Live**, **AMP Studio**, or **AMP Admin**, and clearing SmartScreen / Gatekeeper. |
 | **Part 2** | First Launch & Connecting Folders | ~2.5 min | Opening **Folders**, selecting **AMP FOLDER**, clicking **Save and Close**, and verifying the **Player** loads. |
 | **Part 3** | Running Your Show on the Player | ~4 min | Playing `.mp3` spots, opening **Live Read**, clicking **Log as Read**, and triggering **Play mp3**. |
-| **Part 4** | Calendar, Logs & Admin Tour | ~3.5 min | Viewing **Calendar** / **Announcements** / **Shows** in **AMP Admin**, and exporting **CSV** / **XLSX** in **Log**. |
+| **Part 4** | Admin, Logs & People Tour | ~3.5 min | Viewing **Admin** (**Calendar** / **Announcements** / **Shows** / **People**) in **AMP Admin**, and exporting **CSV** / **XLSX** in **Log**. |
 | **Part 5** | Troubleshooting & Safe Reset | ~2 min | Recovering from **Connection Lost — Offline Folder** and using **Folders -> Help -> Reset Prefs**. |

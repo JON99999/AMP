@@ -8,9 +8,9 @@ AMP comes in three editions so every workstation at your station sees only the t
 | :--- | :--- | :--- |
 | **AMP Live** | On-air live studio booths | Compact 250px-wide live console with **Player** (**Live** mode) and **Log** tabs. Keeps scheduled audio, live-read pop-outs, and notices synced to live air time. |
 | **AMP Studio** | Prerecord & show export workstations | Host workstation with **Player** (**Prerecord** mode) and **Log** tabs for pre-recording upcoming shows and exporting sequenced announcement folders and playlists. |
-| **AMP Admin** | Station managers & traffic coordinators | Full-width console with **Player** (**Live**, **Prerecord**, and **Playlist** modes), **Calendar** (**Calendar**, **Announcements**, **Shows**, **Files**, **Msgs**), and **Log** tabs. |
+| **AMP Admin** | Station managers & traffic coordinators | Full-width console with **Player** (**Live**, **Prerecord**, and **Playlist** modes), **Admin** (**Calendar**, **Announcements**, **Shows**, **Files**, **Msgs**, **People**), and **Log** tabs. |
 
-> **NOTE:** Only **AMP Admin** includes the **Calendar** tab for editing shows, schedules, and files. **AMP Live** is built for live on-air booths, while **AMP Studio** opens directly into **Prerecord** mode for pre-recording and exporting shows.
+> **NOTE:** Only **AMP Admin** includes the **Admin** tab for editing shows, schedules, people, and files. **AMP Live** is built for live on-air booths, while **AMP Studio** opens directly into **Prerecord** mode for pre-recording and exporting shows.
 
 ## Choosing Your Computer Type
 

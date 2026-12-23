@@ -28,9 +28,9 @@ Some live-read spots include a prerecorded backup MP3 in case you are coughing, 
 
 ## Writing & Formatting Live-Read Scripts (`.txt`)
 
-You can write live-read scripts directly inside **AMP Admin** using the **Copy Editor** (`.txt` / `.md`), or prepare plain-text `.txt` files externally and upload them through **Calendar → Files**.
+You can write live-read scripts directly inside **AMP Admin** using the **Copy Editor** (`.txt` / `.md`), or prepare plain-text `.txt` files externally and upload them through **Admin → Files**.
 
-- **File Format & Placement**: Save scripts as flat UTF-8 `.txt` files (LF line endings, clean filenames with no trailing spaces before `.txt`) inside `media_announcements/`, then schedule them via **Calendar → Announcements**.
+- **File Format & Placement**: Save scripts as flat UTF-8 `.txt` files (LF line endings, clean filenames with no trailing spaces before `.txt`) inside `media_announcements/`, then schedule them via **Admin → Announcements**.
 - **Supported Inline Formatting**: Use `**bold**`, `*italic*`, `***bold+italic***`, and `__underline__` for on-air emphasis. Avoid block Markdown (`#` headings, `- ` bullet lists, `> ` blockquotes, or `[text](url)` links), which appear as raw characters in `.txt` scripts.
 - **Format Header Comment**: If a `.txt` script uses inline formatting symbols, AMP's Copy Editor automatically prepends a hidden `<!-- ... -->` note on Line 1 so external text editors explain the symbols while the **Live Read** pop-out hides the comment from hosts and word-count estimates.
 - **No-Scroll Screen Budget (Default `20px` Sans)**: At the default `20px` **Inter / System Sans** setting, the pop-out window fits roughly **55 characters per wrapped line** and up to **11 visual rows** without scrolling across Windows and macOS (**12 rows** on macOS). Every blank line takes one full row, so use single line breaks between beats on longer reads (`70+` words).
