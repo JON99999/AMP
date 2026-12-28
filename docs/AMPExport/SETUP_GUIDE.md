@@ -4,6 +4,10 @@
 
 It connects to your station's Google Drive AMP folder through a small **Google Apps Script Bridge** that runs inside your own Google account. No external server, database, or paid hosting is required.
 
+> **HTML Manual Editions:**
+> - **Hosts & Sub-Admins:** [AMPExport Online Access](../manual/index.html?chapter=10-ampexport-online-access)
+> - **Station Admins:** [AMPExport Bridge Setup](../manual/index.html?chapter=11-ampexport-admin-setup)
+
 ---
 
 ## 1. Zero-Code Bridge Deployment (Station Owner)
@@ -19,6 +23,8 @@ It connects to your station's Google Drive AMP folder through a small **Google A
    - **Execute as**: `Me`
    - **Who has access**: `Anyone`
 9. Click **Deploy**, authorize the script when Google prompts you, and copy the **Deployment ID** (the long string between `/macros/s/` and `/exec`).
+
+> **Note (Updating an Existing Deployment):** First open the Apps Script editor, paste the updated `AMPExport_Bridge.gs` over `Code.gs`, and click **Save** *before* opening **Deploy → Manage deployments → Edit → Version: New version → Deploy**. Deploying without saving first publishes the old script code.
 
 > **Note (No DJ Google Login & Directory Visibility):** Setting **Execute as: `Me`** and **Who has access: `Anyone`** lets hosts sign in with a 6-digit email code without a Google account. Keep the Drive folder permissions scoped carefully: users with Desktop **Read** access to your AMP folder can view the email addresses stored in `settings/hosts_s02.json`.
 
@@ -37,7 +43,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
    - Check the folder path and **Updated** date.
    - Avoid folders marked **`Backup?`** (paths containing `backup`, `archive`, or `_pres02`).
    - If your folder is not listed automatically, use **Browse Drive** or paste the Google Drive folder link.
-6. Select your live station folder and click **Lock Station Folder**.
+6. Select your live station folder and click **Set Station Folder**.
 
 ---
 
@@ -47,8 +53,8 @@ It connects to your station's Google Drive AMP folder through a small **Google A
 2. Add each host or producer with their display name and email address.
 3. Check **Sub-Admin** only for trusted producers who should email ZIP packages to other directory members or flush the Bridge audit log.
 4. Link each person to their assigned shows (assigned shows sort to the top in AMPExport).
-5. Paste your hosted `AMPExport` link (`https://.../?bridgeId=...`) into the **AMPExport Bridge URL** field and set the flush reminder interval (default: **14 days**).
-6. Save changes. Wait for Google Drive to finish syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`.
+5. Paste your hosted `AMPExport` link (`https://.../?bridgeId=...`) into **Web App URL (`https://`)** under **AMPExport Bridge Reminder**, set the flush reminder interval (default: **14 days**), and save.
+6. After Google Drive finishes syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`, use **Copy Link** beside **Open AMPExport** to copy the general station link, or click **Send on Web** on an active person row to open web admin with that person highlighted (`?welcomeHostId=...`).
 
 ---
 
@@ -60,7 +66,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
 3. Pick your **Show** (your assigned shows appear at the top with a `★`) and **Air Date**.
 4. Use the preview tabs (**Plan**, **.m3u LIST**, **Live Reads**) to inspect your spots.
 5. Preview or download individual MP3s and scripts, download a full **ZIP** (uncompressed `STORE` format), or **Email ZIP** to your own email address.
-6. Click **Mark Show as Accounted For** when done. This writes a small drop file (`< 10 KB`) into `logs/remote_logs/` that Desktop AMP merges automatically the next time **Logs** is opened.
+6. Click **Log Exports** when done (the button changes to **All Breaks Logged**). This writes a small drop file (`< 10 KB`) into `logs/remote_logs/` that Desktop AMP merges automatically the next time **Logs** is opened (deduplicating by `entryId`).
 
 ### Sub-Admin
 - Everything a Host can do, plus:
@@ -85,3 +91,18 @@ It connects to your station's Google Drive AMP folder through a small **Google A
   When Desktop AMP opens **Logs** or writes a log entry, it validates and merges files under `logs/remote_logs/` into `logs/logs_s02.json` (deduplicating by `entryId`), archives processed files into `logs/loghistory/`, and quarantines malformed or oversized (`> 10 KB`) files into `logs/remote_logs/quarantine/`.
 - **Why is there a ~18 MB email ZIP limit?**
   Gmail rejects attachments above ~20–25 MB. Larger show packages should use **Download ZIP** directly in the browser instead of **Email ZIP**.
+
+---
+
+## 6. Save AMPExport as an App
+
+Open your station's **full `?bridgeId=...` link first**, then use your browser's shortcut/app menu:
+
+- **Chrome (Desktop):** **⋮ → Cast, save, and share → Install page as app...**
+- **Edge (Desktop):** **⋯ → Apps → Install this site as an app**
+- **Safari (macOS Sonoma+):** **File → Add to Dock...**
+- **Safari (iOS / iPadOS):** **Share → Add to Home Screen**
+- **Chrome (Android):** **⋮ → Add to Home screen** (or **Install app**)
+- **Other browsers (Firefox, older Safari):** Save a **Bookmark** or desktop shortcut to your full `?bridgeId=...` URL.
+
+Browser-native shortcuts preserve `?bridgeId=...`. Bare `/AMPExport/` launches rely on same-browser local storage recall (**Resume last station on this browser**). See the full guide in [AMPExport Online Access](../manual/index.html?chapter=10-ampexport-online-access).

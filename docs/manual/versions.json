@@ -6,7 +6,7 @@
       "aliases": ["v1.0"],
       "label": "v1.0.1 (Current)",
       "appRelease": "1.0.1",
-      "updated": "2026-12-03",
+      "updated": "2026-12-27",
       "path": "v1.0",
       "chapters": [
         {
@@ -58,6 +58,16 @@
           "slug": "09-video-training-guide",
           "title": "Video Training & Practice Packs",
           "file": "09-video-training-guide.md"
+        },
+        {
+          "slug": "10-ampexport-online-access",
+          "title": "AMPExport Online Access (Hosts & Sub-Admins)",
+          "file": "10-ampexport-online-access.md"
+        },
+        {
+          "slug": "11-ampexport-admin-setup",
+          "title": "AMPExport Bridge Setup (Station Admins)",
+          "file": "11-ampexport-admin-setup.md"
         },
         {
           "slug": "doc-changelog",
