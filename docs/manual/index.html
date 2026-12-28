@@ -202,8 +202,19 @@
       return manifest.versions.find(v => v.id === manifest.current) || manifest.versions[0];
     }
 
+    function findChapterEntry(versionEntry, slug) {
+      if (!versionEntry || !Array.isArray(versionEntry.chapters)) return null;
+      if (slug) {
+        const direct = versionEntry.chapters.find(
+          c => c.slug === slug || (Array.isArray(c.aliases) && c.aliases.includes(slug))
+        );
+        if (direct) return direct;
+      }
+      return versionEntry.chapters[0];
+    }
+
     async function loadChapter(slug) {
-      const ch = activeVersion.chapters.find(c => c.slug === slug) || activeVersion.chapters[0];
+      const ch = findChapterEntry(activeVersion, slug);
       activeSlug = ch.slug;
       updateUrl(activeVersion.id, activeSlug);
       renderToc();
@@ -246,6 +257,25 @@
 
       const params = getParams();
       selectVersion(params.version || manifest.current, params.chapter);
+    }
+
+    function updateStickyOffsets() {
+      const topbar = document.querySelector('.topbar');
+      const manualBar = document.querySelector('.manual-bar');
+      const topH = topbar ? Math.round(topbar.getBoundingClientRect().height) : 57;
+      const barH = manualBar ? Math.round(manualBar.getBoundingClientRect().height) : 61;
+      document.documentElement.style.setProperty('--topbar-h', `${topH}px`);
+      document.documentElement.style.setProperty('--sticky-header-h', `${topH + barH}px`);
+    }
+
+    updateStickyOffsets();
+    window.addEventListener('resize', updateStickyOffsets);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(updateStickyOffsets);
+      const topbar = document.querySelector('.topbar');
+      const manualBar = document.querySelector('.manual-bar');
+      if (topbar) ro.observe(topbar);
+      if (manualBar) ro.observe(manualBar);
     }
 
     init();

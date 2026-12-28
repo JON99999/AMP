@@ -19,7 +19,7 @@ AMP (Announcement Media Player) helps radio hosts and station staff keep on-air 
 4. Open the **Player** tab to view your schedule and upcoming spots.
 5. Click a live-read spot to open its script and click **Log as Read**, or click **Play** on an audio spot.
 
-> **TIP:** Want to practice before going on the air? Download one of the fictional practice packs in **Video Training & Practice Packs** (Chapter 10).
+> **TIP:** Want to practice before going on the air? Download one of the fictional practice packs in [Video Training & Practice Packs](index.html?chapter=video-training-guide).
 
 ## Official AMP Links
 

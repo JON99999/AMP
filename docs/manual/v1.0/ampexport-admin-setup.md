@@ -2,7 +2,7 @@
 
 This chapter is for **station owners and administrators** connecting a Google Drive AMP folder to **AMPExport** via a free Google Apps Script web app (**AMPExport Bridge**). No external server, database, or paid hosting is required.
 
-> **TIP:** Sending documentation to hosts, DJs, or sub-admins? Share the non-admin guide instead: [AMPExport Online Access (Hosts & Sub-Admins)](index.html?chapter=10-ampexport-online-access).
+> **TIP:** Sending documentation to hosts, DJs, or sub-admins? Share the non-admin guide instead: [AMPExport Online Access (Hosts & Sub-Admins)](index.html?chapter=ampexport-online-access).
 
 ---
 
@@ -11,7 +11,7 @@ This chapter is for **station owners and administrators** connecting a Google Dr
 1. Sign in to the Google account that owns (or can edit) your station's Google Drive **AMP** folder.
 2. Open [https://script.google.com](https://script.google.com) and click **New project**.
 3. Rename the project to **AMPExport Bridge**.
-4. Open `web-export/bridge/AMPExport_Bridge.gs` from the AMP source repository, copy the entire file, and paste it into `Code.gs` (replacing any default code).
+4. Open `AMPExport_Bridge.gs` ([View on GitHub](https://github.com/JON99999/AMP/blob/main/web-export/bridge/AMPExport_Bridge.gs) · [Raw text for copy/download](https://raw.githubusercontent.com/JON99999/AMP/main/web-export/bridge/AMPExport_Bridge.gs)), copy the entire file, and paste it into `Code.gs` (replacing any default code).
 5. Click **Save**.
 6. Click **Deploy → New deployment**.
 7. Next to **Select type**, click the gear icon and choose **Web app**.
@@ -47,6 +47,7 @@ Then complete the wizard:
 5. On the **Station folder set** confirmation screen:
    - Check your owner inbox for **`AMPExport Setup Complete — <folder name>`** containing the Drive folder name, folder path, and shareable station link.
    - Click **Copy Link** to copy your full `?bridgeId=...` URL (the button switches to **Link Copied**).
+   - Save that link in **AMP Admin** (**Admin → People → AMPExport Bridge Reminder**) so you can copy it or invite hosts later.
    - Click **Continue to Sign In**.
 
 ---
@@ -60,7 +61,7 @@ Then complete the wizard:
 5. Paste your hosted `AMPExport` link (or your friendly station alias below) into the **Web App URL (`https://`)** field under **AMPExport Bridge Reminder**, set the flush reminder interval (default: **14 days**), and save.
 6. After saving changes (and waiting for Google Drive to sync `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`):
    - Click **Copy Link** beside **Open AMPExport** to copy your general station URL for sharing with anyone.
-   - On any **active** person row, click **Send on Web** to open the AMPExport web admin with that person pre-highlighted (`?welcomeHostId=...`) so you can send their welcome email from the browser. (Desktop AMP does not send email directly; **Send on Web** is hidden for inactive entries until reenabled.)
+   - On any **active** person row, click **Invite to AMPExport** to open the AMPExport web admin with that person pre-highlighted (`?welcomeHostId=...`) so you can send their welcome email from the browser. (Desktop AMP does not send email directly; **Invite to AMPExport** is hidden for inactive entries until reenabled.)
 
 ---
 
@@ -85,7 +86,7 @@ The full AMPExport link (`https://get-amp.pages.dev/AMPExport/?bridgeId=AKfycb..
 - **Cons:** Depends on a third-party vendor (link-rot, rate limits, ad/interstitial pages on some free tiers, and reduced user trust because the destination domain is hidden). Always inspect whether free tiers allow changing the target later.
 
 ### Option 4: Friendly Link Text, Bookmarks & Shortcuts
-- Send clean clickable link text in emails (for example, `[Open Station AMPExport](https://get-amp.pages.dev/AMPExport/?bridgeId=...)`) and encourage DJs to save it as a browser **Bookmark** or install it via Chrome, Edge, or Safari **Add to Dock / Add to Home Screen** (see [Chapter 11](index.html?chapter=10-ampexport-online-access)).
+- Send clean clickable link text in emails (for example, `[Open Station AMPExport](https://get-amp.pages.dev/AMPExport/?bridgeId=...)`) and encourage DJs to save it as a browser **Bookmark** or install it via Chrome, Edge, or Safari **Add to Dock / Add to Home Screen** (see [AMPExport Online Access (Hosts & Sub-Admins)](index.html?chapter=ampexport-online-access)).
 - **Pros:** Zero setup, works with any host, and preserves the exact `?bridgeId=...` URL.
 - **Cons:** Still shows the long URL when copied as plain text or printed.
 
@@ -95,7 +96,7 @@ The full AMPExport link (`https://get-amp.pages.dev/AMPExport/?bridgeId=AKfycb..
 
 When an **admin** or **sub-admin** signs in, AMPExport lands directly on the **Admin** tab:
 
-- **Users — Welcome Emails** (`admin` & `sub_admin`): Displays active directory members from `hosts_s02.json`. When opened via Desktop **Send on Web** (`?welcomeHostId=...`), the matching row scrolls into view highlighted as **Selected from AMP** (with a **Clear** button; no email is sent automatically). Click **Send Welcome Email** to send a plain-text **`AMPExport Link`** email containing your station URL, optional Admin contact info, and the non-admin help link. Buttons re-enable immediately so you can resend anytime.
+- **Users — Welcome Emails** (`admin` & `sub_admin`): Displays active directory members from `hosts_s02.json`. When opened via Desktop **Invite to AMPExport** (`?welcomeHostId=...`), the matching row scrolls into view highlighted as **Selected from AMP** (with a **Clear** button; no email is sent automatically). Click **Send Welcome Email** to send a plain-text **`AMPExport Link`** email containing your station URL, optional Admin contact info, and the non-admin help link. Buttons re-enable immediately so you can resend anytime.
 - **Audit Log Flush** (`admin` & `sub_admin`): Displays the number of buffered events (`auditLineCount` + `roFallbackCount`, including welcome-email `'wl'` events). Click **Dump Audit Log to Drive** to write drop files into `logs/remote_logs/`. The button is disabled when `0` events are buffered.
 - **Read-Only Fallback** (`admin` only): Segmented **On / Off** toggle controlling whether hosts can still browse schedules and download locally after the daily login-email cap is reached.
 - **Reset Bridge Setup** (`admin` only): Requires typing **`RESET`** to enable **Confirm Reset**. Clears the linked station folder ID and signs out all active sessions without deleting any Google Drive files.
@@ -117,6 +118,6 @@ When an **admin** or **sub-admin** signs in, AMPExport lands directly on the **A
 
 ## Official Links
 
-- **AMPExport Online Access (Hosts & Sub-Admins):** [Chapter 11](index.html?chapter=10-ampexport-online-access)
+- [AMPExport Online Access (Hosts & Sub-Admins)](index.html?chapter=ampexport-online-access)
 - **AMPExport Web App:** [https://get-amp.pages.dev/AMPExport/](https://get-amp.pages.dev/AMPExport/)
 - **AMP Home & Downloads:** [https://get-amp.pages.dev/](https://get-amp.pages.dev/)

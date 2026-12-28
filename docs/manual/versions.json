@@ -10,64 +10,76 @@
       "path": "v1.0",
       "chapters": [
         {
-          "slug": "00-quick-start",
+          "slug": "quick-start",
+          "aliases": ["00-quick-start"],
           "title": "Quick Start Overview",
-          "file": "00-quick-start.md"
+          "file": "quick-start.md"
         },
         {
-          "slug": "01-choosing-your-edition",
+          "slug": "choosing-your-edition",
+          "aliases": ["01-choosing-your-edition"],
           "title": "Choosing Your Edition",
-          "file": "01-choosing-your-edition.md"
+          "file": "choosing-your-edition.md"
         },
         {
-          "slug": "02-installing-amp",
+          "slug": "installing-amp",
+          "aliases": ["02-installing-amp"],
           "title": "Installing AMP",
-          "file": "02-installing-amp.md"
+          "file": "installing-amp.md"
         },
         {
-          "slug": "03-connecting-your-folders",
+          "slug": "connecting-your-folders",
+          "aliases": ["03-connecting-your-folders"],
           "title": "Connecting Your Station Folders",
-          "file": "03-connecting-your-folders.md"
+          "file": "connecting-your-folders.md"
         },
         {
-          "slug": "04-daily-broadcast-player",
+          "slug": "daily-broadcast-player",
+          "aliases": ["04-daily-broadcast-player"],
           "title": "Running Your Show (Player Tab)",
-          "file": "04-daily-broadcast-player.md"
+          "file": "daily-broadcast-player.md"
         },
         {
-          "slug": "05-live-reads-and-backup-audio",
+          "slug": "live-reads-and-backup-audio",
+          "aliases": ["05-live-reads-and-backup-audio"],
           "title": "Live Reads & Backup Audio",
-          "file": "05-live-reads-and-backup-audio.md"
+          "file": "live-reads-and-backup-audio.md"
         },
         {
-          "slug": "06-schedule-and-calendar",
+          "slug": "schedule-and-calendar",
+          "aliases": ["06-schedule-and-calendar"],
           "title": "Schedule & Calendar",
-          "file": "06-schedule-and-calendar.md"
+          "file": "schedule-and-calendar.md"
         },
         {
-          "slug": "07-reading-and-exporting-logs",
+          "slug": "reading-and-exporting-logs",
+          "aliases": ["07-reading-and-exporting-logs"],
           "title": "Reading & Exporting Logs",
-          "file": "07-reading-and-exporting-logs.md"
+          "file": "reading-and-exporting-logs.md"
         },
         {
-          "slug": "08-troubleshooting-and-reset",
+          "slug": "troubleshooting-and-reset",
+          "aliases": ["08-troubleshooting-and-reset"],
           "title": "Troubleshooting & Safe Reset",
-          "file": "08-troubleshooting-and-reset.md"
+          "file": "troubleshooting-and-reset.md"
         },
         {
-          "slug": "09-video-training-guide",
+          "slug": "video-training-guide",
+          "aliases": ["09-video-training-guide"],
           "title": "Video Training & Practice Packs",
-          "file": "09-video-training-guide.md"
+          "file": "video-training-guide.md"
         },
         {
-          "slug": "10-ampexport-online-access",
+          "slug": "ampexport-online-access",
+          "aliases": ["10-ampexport-online-access"],
           "title": "AMPExport Online Access (Hosts & Sub-Admins)",
-          "file": "10-ampexport-online-access.md"
+          "file": "ampexport-online-access.md"
         },
         {
-          "slug": "11-ampexport-admin-setup",
+          "slug": "ampexport-admin-setup",
+          "aliases": ["11-ampexport-admin-setup"],
           "title": "AMPExport Bridge Setup (Station Admins)",
-          "file": "11-ampexport-admin-setup.md"
+          "file": "ampexport-admin-setup.md"
         },
         {
           "slug": "doc-changelog",
@@ -84,54 +96,64 @@
       "path": "v1.0",
       "chapters": [
         {
-          "slug": "00-quick-start",
+          "slug": "quick-start",
+          "aliases": ["00-quick-start"],
           "title": "Quick Start Overview",
-          "file": "00-quick-start.md"
+          "file": "quick-start.md"
         },
         {
-          "slug": "01-choosing-your-edition",
+          "slug": "choosing-your-edition",
+          "aliases": ["01-choosing-your-edition"],
           "title": "Choosing Your Edition",
-          "file": "01-choosing-your-edition.md"
+          "file": "choosing-your-edition.md"
         },
         {
-          "slug": "02-installing-amp",
+          "slug": "installing-amp",
+          "aliases": ["02-installing-amp"],
           "title": "Installing AMP",
-          "file": "02-installing-amp.md"
+          "file": "installing-amp.md"
         },
         {
-          "slug": "03-connecting-your-folders",
+          "slug": "connecting-your-folders",
+          "aliases": ["03-connecting-your-folders"],
           "title": "Connecting Your Station Folders",
-          "file": "03-connecting-your-folders.md"
+          "file": "connecting-your-folders.md"
         },
         {
-          "slug": "04-daily-broadcast-player",
+          "slug": "daily-broadcast-player",
+          "aliases": ["04-daily-broadcast-player"],
           "title": "Running Your Show (Player Tab)",
-          "file": "04-daily-broadcast-player.md"
+          "file": "daily-broadcast-player.md"
         },
         {
-          "slug": "05-live-reads-and-backup-audio",
+          "slug": "live-reads-and-backup-audio",
+          "aliases": ["05-live-reads-and-backup-audio"],
           "title": "Live Reads & Backup Audio",
-          "file": "05-live-reads-and-backup-audio.md"
+          "file": "live-reads-and-backup-audio.md"
         },
         {
-          "slug": "06-schedule-and-calendar",
+          "slug": "schedule-and-calendar",
+          "aliases": ["06-schedule-and-calendar"],
           "title": "Schedule & Calendar",
-          "file": "06-schedule-and-calendar.md"
+          "file": "schedule-and-calendar.md"
         },
         {
-          "slug": "07-reading-and-exporting-logs",
+          "slug": "reading-and-exporting-logs",
+          "aliases": ["07-reading-and-exporting-logs"],
           "title": "Reading & Exporting Logs",
-          "file": "07-reading-and-exporting-logs.md"
+          "file": "reading-and-exporting-logs.md"
         },
         {
-          "slug": "08-troubleshooting-and-reset",
+          "slug": "troubleshooting-and-reset",
+          "aliases": ["08-troubleshooting-and-reset"],
           "title": "Troubleshooting & Safe Reset",
-          "file": "08-troubleshooting-and-reset.md"
+          "file": "troubleshooting-and-reset.md"
         },
         {
-          "slug": "09-video-training-guide",
+          "slug": "video-training-guide",
+          "aliases": ["09-video-training-guide"],
           "title": "Video Training & Practice Packs",
-          "file": "09-video-training-guide.md"
+          "file": "video-training-guide.md"
         },
         {
           "slug": "doc-changelog",

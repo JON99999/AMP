@@ -5,8 +5,8 @@
 It connects to your station's Google Drive AMP folder through a small **Google Apps Script Bridge** that runs inside your own Google account. No external server, database, or paid hosting is required.
 
 > **HTML Manual Editions:**
-> - **Hosts & Sub-Admins:** [AMPExport Online Access](../manual/index.html?chapter=10-ampexport-online-access)
-> - **Station Admins:** [AMPExport Bridge Setup](../manual/index.html?chapter=11-ampexport-admin-setup)
+> - **Hosts & Sub-Admins:** [AMPExport Online Access](../manual/index.html?chapter=ampexport-online-access)
+> - **Station Admins:** [AMPExport Bridge Setup](../manual/index.html?chapter=ampexport-admin-setup)
 
 ---
 
@@ -15,7 +15,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
 1. Sign in to the Google account that owns (or can edit) your station's Google Drive **AMP** folder.
 2. Open [https://script.google.com](https://script.google.com) and click **New project**.
 3. Rename the project to **AMPExport Bridge**.
-4. Open `web-export/bridge/AMPExport_Bridge.gs` from the AMP source repository, copy the entire file, and paste it into `Code.gs` (replacing any default code).
+4. Open `AMPExport_Bridge.gs` ([View on GitHub](https://github.com/JON99999/AMP/blob/main/web-export/bridge/AMPExport_Bridge.gs) · [Raw text for copy/download](https://raw.githubusercontent.com/JON99999/AMP/main/web-export/bridge/AMPExport_Bridge.gs)), copy the entire file, and paste it into `Code.gs` (replacing any default code).
 5. Click **Save**.
 6. Click **Deploy → New deployment**.
 7. Next to **Select type**, click the gear icon and choose **Web app**.
@@ -43,7 +43,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
    - Check the folder path and **Updated** date.
    - Avoid folders marked **`Backup?`** (paths containing `backup`, `archive`, or `_pres02`).
    - If your folder is not listed automatically, use **Browse Drive** or paste the Google Drive folder link.
-6. Select your live station folder and click **Set Station Folder**.
+6. Select your live station folder and click **Set Station Folder**. Save the generated station link in **AMP Admin** (**Admin → People → AMPExport Bridge Reminder**) so you can copy it or invite hosts later.
 
 ---
 
@@ -54,7 +54,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
 3. Check **Sub-Admin** only for trusted producers who should email ZIP packages to other directory members or flush the Bridge audit log.
 4. Link each person to their assigned shows (assigned shows sort to the top in AMPExport).
 5. Paste your hosted `AMPExport` link (`https://.../?bridgeId=...`) into **Web App URL (`https://`)** under **AMPExport Bridge Reminder**, set the flush reminder interval (default: **14 days**), and save.
-6. After Google Drive finishes syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`, use **Copy Link** beside **Open AMPExport** to copy the general station link, or click **Send on Web** on an active person row to open web admin with that person highlighted (`?welcomeHostId=...`).
+6. After Google Drive finishes syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`, use **Copy Link** beside **Open AMPExport** to copy the general station link, or click **Invite to AMPExport** on an active person row to open web admin with that person highlighted (`?welcomeHostId=...`).
 
 ---
 
@@ -105,4 +105,4 @@ Open your station's **full `?bridgeId=...` link first**, then use your browser's
 - **Chrome (Android):** **⋮ → Add to Home screen** (or **Install app**)
 - **Other browsers (Firefox, older Safari):** Save a **Bookmark** or desktop shortcut to your full `?bridgeId=...` URL.
 
-Browser-native shortcuts preserve `?bridgeId=...`. Bare `/AMPExport/` launches rely on same-browser local storage recall (**Resume last station on this browser**). See the full guide in [AMPExport Online Access](../manual/index.html?chapter=10-ampexport-online-access).
+Browser-native shortcuts preserve `?bridgeId=...`. Bare `/AMPExport/` launches rely on same-browser local storage recall (**Resume last station on this browser**). See the full guide in [AMPExport Online Access](../manual/index.html?chapter=ampexport-online-access).

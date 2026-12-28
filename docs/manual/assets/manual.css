@@ -200,6 +200,14 @@ select:focus-visible {
   border-bottom: 1px solid var(--border);
 }
 
+@media (min-width: 821px) {
+  .manual-bar {
+    position: sticky;
+    top: var(--topbar-h, 57px);
+    z-index: 35;
+  }
+}
+
 .manual-bar-inner {
   display: flex;
   flex-wrap: wrap;
@@ -330,6 +338,16 @@ select {
   padding: 24px 16px 32px 24px;
   border-right: 1px solid var(--border);
   background: var(--bg);
+}
+
+@media (min-width: 821px) {
+  .sidebar {
+    position: sticky;
+    top: var(--sticky-header-h, 118px);
+    align-self: start;
+    max-height: calc(100vh - var(--sticky-header-h, 118px));
+    overflow-y: auto;
+  }
 }
 
 .sidebar h2 {

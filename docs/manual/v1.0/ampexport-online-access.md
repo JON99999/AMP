@@ -2,7 +2,7 @@
 
 **AMPExport** lets hosts, producers, and sub-admins access scheduled show announcements, live-read scripts, `.m3u` playlists, and ZIP packages from a web browser over Google Drive — without installing Desktop AMP or signing in to a Google account.
 
-> **TIP:** Looking for initial Google Apps Script Bridge setup, station setup wizard steps, or friendly URL alias options? See **AMPExport Bridge Setup (Station Admins)** ([Chapter 12](index.html?chapter=11-ampexport-admin-setup)).
+> **TIP:** Looking for initial Google Apps Script Bridge setup, station setup wizard steps, or friendly URL alias options? See [AMPExport Bridge Setup (Station Admins)](index.html?chapter=ampexport-admin-setup).
 
 ---
 
@@ -132,5 +132,5 @@ You can save AMPExport to your Dock, Start Menu, taskbar, or home screen as a st
 ## Official Links
 
 - **AMPExport Web App:** [https://get-amp.pages.dev/AMPExport/](https://get-amp.pages.dev/AMPExport/)
-- **AMPExport Bridge Setup (Station Admins):** [Chapter 12](index.html?chapter=11-ampexport-admin-setup)
+- [AMPExport Bridge Setup (Station Admins)](index.html?chapter=ampexport-admin-setup)
 - **AMP Home & Downloads:** [https://get-amp.pages.dev/](https://get-amp.pages.dev/)
