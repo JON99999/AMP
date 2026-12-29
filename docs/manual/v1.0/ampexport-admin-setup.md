@@ -59,7 +59,7 @@ Then complete the wizard:
 3. Check **Sub-Admin** only for trusted producers who should email ZIP packages to other directory members, send Welcome Emails, or flush the Bridge audit log.
 4. Link each person to their assigned shows (assigned shows sort to the top in AMPExport with a `★`).
 5. Paste your hosted `AMPExport` link (or your friendly station alias below) into the **Web App URL (`https://`)** field under **AMPExport Bridge Reminder**, set the flush reminder interval (default: **14 days**), and save.
-6. After saving changes (and waiting for Google Drive to sync `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`):
+6. After saving changes (and waiting for Google Drive to sync `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/shows_s02.json`):
    - Click **Copy Link** beside **Open AMPExport** to copy your general station URL for sharing with anyone.
    - On any **active** person row, click **Invite to AMPExport** to open the AMPExport web admin with that person pre-highlighted (`?welcomeHostId=...`) so you can send their welcome email from the browser. (Desktop AMP does not send email directly; **Invite to AMPExport** is hidden for inactive entries until reenabled.)
 

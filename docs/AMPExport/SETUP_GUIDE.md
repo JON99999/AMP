@@ -54,7 +54,7 @@ It connects to your station's Google Drive AMP folder through a small **Google A
 3. Check **Sub-Admin** only for trusted producers who should email ZIP packages to other directory members or flush the Bridge audit log.
 4. Link each person to their assigned shows (assigned shows sort to the top in AMPExport).
 5. Paste your hosted `AMPExport` link (`https://.../?bridgeId=...`) into **Web App URL (`https://`)** under **AMPExport Bridge Reminder**, set the flush reminder interval (default: **14 days**), and save.
-6. After Google Drive finishes syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/station_settings_s02.json`, use **Copy Link** beside **Open AMPExport** to copy the general station link, or click **Invite to AMPExport** on an active person row to open web admin with that person highlighted (`?welcomeHostId=...`).
+6. After Google Drive finishes syncing `settings/hosts_s02.json`, `settings/show_hosts_s02.json`, and `settings/shows_s02.json`, use **Copy Link** beside **Open AMPExport** to copy the general station link, or click **Invite to AMPExport** on an active person row to open web admin with that person highlighted (`?welcomeHostId=...`).
 
 ---
 
